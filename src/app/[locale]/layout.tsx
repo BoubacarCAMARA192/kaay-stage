@@ -14,6 +14,13 @@ import { Chatbot } from "@/components/chatbot";
 import { buttonVariants } from "@/components/ui/button";
 import "../globals.css";
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
   title: {
     default: "Kaay Stage",
@@ -74,7 +81,7 @@ export default async function LocaleLayout({
                   </span>
                 </Link>
 
-                <nav className="order-3 flex w-full flex-wrap items-center gap-1 text-sm md:order-2 md:w-auto">
+                <nav className="order-3 hidden w-full flex-wrap items-center gap-1 text-sm md:order-2 md:flex md:w-auto">
                   <Link
                     href="/offers"
                     className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
@@ -142,6 +149,39 @@ export default async function LocaleLayout({
                     </Link>
                   ) : null}
                 </nav>
+
+                <details className="order-3 w-full md:hidden">
+                  <summary
+                    className="flex min-h-[44px] cursor-pointer list-none items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700"
+                    aria-label={t("menu")}
+                  >
+                    <span>{t("menu")}</span>
+                    <span aria-hidden="true">☰</span>
+                  </summary>
+                  <div className="mt-2 flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                    <Link href="/offers" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("offers")}</Link>
+                    <Link href="/sunu-liguey" className="rounded px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-slate-100">{t("sunuLiguey")}</Link>
+                    <Link href="/companies" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("companies")}</Link>
+                    <Link href="/ai" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("ai")}</Link>
+                    <Link href="/recut-connect" className="rounded px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-slate-100">RECUT CONNECT</Link>
+                    {user?.role === "STUDENT" ? (
+                      <>
+                        <Link href="/applications" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("applications")}</Link>
+                        <Link href="/favorites" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("favorites")}</Link>
+                        <Link href="/mes-cv" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("mesCv")}</Link>
+                      </>
+                    ) : null}
+                    {user?.role === "COMPANY" ? (
+                      <>
+                        <Link href="/company/offers" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("myOffers")}</Link>
+                        <Link href="/company/candidates" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("candidates")}</Link>
+                      </>
+                    ) : null}
+                    {user?.role === "ADMIN" ? (
+                      <Link href="/admin" className="rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">{t("admin")}</Link>
+                    ) : null}
+                  </div>
+                </details>
 
                 <div className="ms-auto flex items-center gap-2">
                   <ThemeSwitcher />

@@ -39,7 +39,7 @@ export default async function AdminUsersPage({
     <div className="space-y-4">
       <h1 className="text-3xl font-bold text-slate-900">{t("users")}</h1>
       <Card className="overflow-x-auto p-0">
-        <table className="w-full text-left text-sm">
+        <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <th className="px-4 py-3">E-mail</th>
