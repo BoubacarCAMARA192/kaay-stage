@@ -357,6 +357,7 @@
     "voiceNote": "🎤 Note vocale",
     "voiceFrEn": "Note vocale FR ou EN",
     "speak": "Écouter",
+    "langToggle": "Langue FR / EN",
     "autoSpeakOn": "Réponse vocale activée",
     "autoSpeakOff": "Réponse vocale désactivée",
     "voiceUnavailable": "Micro indisponible ou IA vocale non configurée (GEMINI_API_KEY).",

@@ -31,6 +31,7 @@ export function Chatbot() {
   const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const [autoSpeak, setAutoSpeak] = useState(true);
+  const [chatLang, setChatLang] = useState<"fr" | "en">(locale === "en" ? "en" : "fr");
 
   function stripMarkdown(text: string): string {
     return text
@@ -44,9 +45,9 @@ export function Chatbot() {
     if (typeof window === "undefined" || !window.speechSynthesis) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(stripMarkdown(text));
-    utterance.lang = locale === "en" ? "en-US" : "fr-FR";
+    utterance.lang = chatLang === "en" ? "en-US" : "fr-FR";
     const voices = window.speechSynthesis.getVoices();
-    const match = voices.find((v) => v.lang.toLowerCase().startsWith(locale === "en" ? "en" : "fr"));
+    const match = voices.find((v) => v.lang.toLowerCase().startsWith(chatLang));
     if (match) utterance.voice = match;
     utterance.rate = 1;
     window.speechSynthesis.speak(utterance);
@@ -69,8 +70,8 @@ export function Chatbot() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: text,
-          locale,
           history: nextMessages.map((m) => ({ role: m.role, content: m.content })),
+          locale: chatLang,
         }),
       });
       const data = (await response.json()) as { reply: string; offers?: Offer[] };
@@ -100,7 +101,7 @@ export function Chatbot() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: "",
-          locale,
+          locale: chatLang,
           history: messages.map((m) => ({ role: m.role, content: m.content })),
           audio: { data: base64, mimeType },
         }),
@@ -169,6 +170,15 @@ export function Chatbot() {
           <div className="flex items-center justify-between bg-emerald-800 px-4 py-3 text-white">
             <span className="font-semibold">{t("title")}</span>
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setChatLang((l) => (l === "fr" ? "en" : "fr"))}
+                aria-label={t("langToggle")}
+                title={t("langToggle")}
+                className="rounded px-2 py-0.5 text-xs font-semibold uppercase bg-white/20"
+              >
+                {chatLang === "fr" ? "FR" : "EN"}
+              </button>
               <button
                 type="button"
                 onClick={() => {
