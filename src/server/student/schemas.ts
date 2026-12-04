@@ -21,7 +21,6 @@ export const updateStudentProfileSchema = z.object({
   cityName: z.string().trim().max(120).optional(),
   linkedinUrl: z.string().trim().url("URL invalide.").optional().or(z.literal("")),
   portfolioUrl: z.string().trim().url("URL invalide.").optional().or(z.literal("")),
-  photoUrl: z.string().trim().url("URL invalide.").optional().or(z.literal("")),
 });
 
 export const updateCompanyProfileSchema = z.object({
