@@ -183,6 +183,9 @@ export default async function LocaleLayout({
                   <Link href="/terms" className="hover:text-slate-800">
                     {t("terms")}
                   </Link>
+                  <Link href="/contact" className="hover:text-slate-800">
+                    {t("contact")}
+                  </Link>
                 </div>
               </div>
             </footer>

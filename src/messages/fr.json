@@ -33,6 +33,7 @@
     "forCompanies": "Entreprises",
     "notifications": "Notifications",
     "favorites": "Favoris",
+    "contact": "Contact",
     "applications": "Mes candidatures",
     "profile": "Profil",
     "dashboard": "Tableau de bord",
@@ -210,6 +211,9 @@
     "postOffer": "Publier un stage",
     "myOffers": "Mes stages",
     "candidates": "Candidats",
+    "locations": "Localisations",
+    "modalities": "Modalités",
+    "selectionCriteria": "Critères de sélection",
     "downloadCv": "Télécharger le CV",
     "downloadCoverLetter": "Télécharger la lettre",
     "setStatus": "Modifier le statut",
@@ -316,6 +320,14 @@
     "notFound": "Page introuvable.",
     "validation": "Veuillez vérifier vos informations.",
     "internal": "Une erreur est survenue."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Une question ? Besoin d'aide ? Contactez-nous par e-mail, par appel ou sur WhatsApp.",
+    "email": "E-mail",
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "whatsappCta": "Écrire sur WhatsApp"
   },
   "theme": {
     "button": "Couleurs",

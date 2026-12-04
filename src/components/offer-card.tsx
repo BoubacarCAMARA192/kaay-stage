@@ -18,9 +18,12 @@ export async function OfferCard({
     <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">
+          <Link
+            href={`/companies/${offer.company.id}`}
+            className="text-xs font-medium uppercase tracking-wide text-emerald-700 hover:text-emerald-900"
+          >
             {offer.company.name}
-          </p>
+          </Link>
           <h2 className="mt-1 text-lg font-semibold leading-snug text-slate-900">
             <Link href={`/offers/${offer.slug}`} className="hover:text-emerald-800">
               {offer.title}

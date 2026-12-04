@@ -42,6 +42,9 @@ export async function updateCompanyProfileAction(
     size: optional(formData.get("size")),
     countryId: optional(formData.get("countryId")),
     cityName: optional(formData.get("cityName")),
+    locations: optional(formData.get("locations")),
+    modalities: optional(formData.get("modalities")),
+    selectionCriteria: optional(formData.get("selectionCriteria")),
   });
 
   if (!parsed.success) {
@@ -68,6 +71,9 @@ export async function updateCompanyProfileAction(
         size: parsed.data.size ?? null,
         countryId: parsed.data.countryId ?? null,
         cityId,
+        locations: parsed.data.locations ?? null,
+        modalities: parsed.data.modalities ?? null,
+        selectionCriteria: parsed.data.selectionCriteria ?? null,
       },
     }),
     db.user.update({

@@ -33,6 +33,7 @@
     "forCompanies": "For companies",
     "notifications": "Notifications",
     "favorites": "Favorites",
+    "contact": "Contact",
     "applications": "My applications",
     "profile": "Profile",
     "dashboard": "Dashboard",
@@ -210,6 +211,9 @@
     "postOffer": "Post an internship",
     "myOffers": "My internships",
     "candidates": "Candidates",
+    "locations": "Locations",
+    "modalities": "Modalities",
+    "selectionCriteria": "Selection criteria",
     "downloadCv": "Download CV",
     "downloadCoverLetter": "Download cover letter",
     "setStatus": "Set status",
@@ -316,6 +320,14 @@
     "notFound": "Page not found.",
     "validation": "Please check your input.",
     "internal": "An error occurred."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Any question? Need help? Reach us by email, call, or WhatsApp.",
+    "email": "Email",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "whatsappCta": "Message on WhatsApp"
   },
   "theme": {
     "button": "Colors",

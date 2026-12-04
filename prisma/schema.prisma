@@ -218,6 +218,9 @@ model Company {
   cityId             String?
   verificationStatus CompanyVerificationStatus @default(PENDING)
   verifiedAt         DateTime?
+  locations          String?
+  modalities         String?
+  selectionCriteria  String?
   createdAt          DateTime                  @default(now())
   updatedAt          DateTime                  @updatedAt
 

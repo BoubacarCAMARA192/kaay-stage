@@ -82,6 +82,33 @@ export function CompanyProfileForm({
         </Field>
       </div>
 
+      <Field label={t("locations")} htmlFor="locations">
+        <Textarea
+          id="locations"
+          name="locations"
+          rows={3}
+          defaultValue={company.locations ?? ""}
+        />
+      </Field>
+
+      <Field label={t("modalities")} htmlFor="modalities">
+        <Textarea
+          id="modalities"
+          name="modalities"
+          rows={3}
+          defaultValue={company.modalities ?? ""}
+        />
+      </Field>
+
+      <Field label={t("selectionCriteria")} htmlFor="selectionCriteria">
+        <Textarea
+          id="selectionCriteria"
+          name="selectionCriteria"
+          rows={4}
+          defaultValue={company.selectionCriteria ?? ""}
+        />
+      </Field>
+
       <Field label={t("description")} htmlFor="description">
         <Textarea
           id="description"

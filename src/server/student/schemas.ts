@@ -34,4 +34,7 @@ export const updateCompanyProfileSchema = z.object({
   size: z.string().trim().max(60).optional(),
   countryId: z.string().optional(),
   cityName: z.string().trim().max(120).optional(),
+  locations: z.string().trim().max(2000).optional(),
+  modalities: z.string().trim().max(2000).optional(),
+  selectionCriteria: z.string().trim().max(4000).optional(),
 });
