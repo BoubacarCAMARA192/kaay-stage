@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { formatDate, formatMoney } from "@/lib/format";
 import type { OfferListItem } from "@/server/offers/queries";
 import { Badge } from "@/components/ui/badge";
+import { stripHtml } from "@/server/aggregation/html";
 
 export async function OfferCard({
   offer,
@@ -34,8 +35,8 @@ export async function OfferCard({
       </div>
 
       <p className="line-clamp-3 text-sm text-slate-600">
-        {offer.description.slice(0, 220)}
-        {offer.description.length > 220 ? "…" : ""}
+        {stripHtml(offer.description).slice(0, 220)}
+        {stripHtml(offer.description).length > 220 ? "…" : ""}
       </p>
 
       <dl className="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-600">

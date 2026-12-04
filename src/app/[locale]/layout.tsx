@@ -82,6 +82,9 @@ export default async function LocaleLayout({
                   >
                     {t("sunuLiguey")}
                   </Link>
+                  <Link href="/companies" className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100">
+                    {t("companies")}
+                  </Link>
                   {user?.role === "STUDENT" ? (
                     <>
                       <Link

@@ -44,14 +44,15 @@ function decodeEntities(text: string): string {
 
 export function stripHtml(html: string): string {
   if (!html) return "";
-  const withoutTags = html
+  const decoded = decodeEntities(html);
+  const withoutTags = decoded
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/(p|div|li|ul|ol|h[1-6]|tr|section|article)>/gi, "\n")
     .replace(/<li[^>]*>/gi, "- ")
     .replace(/<[^>]+>/g, " ");
-  return decodeEntities(withoutTags)
+  return withoutTags
     .replace(/\r\n/g, "\n")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{3,}/g, "\n\n")

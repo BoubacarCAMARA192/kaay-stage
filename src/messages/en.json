@@ -30,6 +30,7 @@
     "home": "Home",
     "offers": "Internships",
     "sunuLiguey": "Sunu Liguey",
+    "companies": "Companies",
     "forStudents": "For students",
     "forCompanies": "For companies",
     "notifications": "Notifications",
@@ -351,6 +352,15 @@
     "applyDirect": "Apply directly",
     "error": "An error occurred.",
     "disclaimer": "Smart assistant (search + orientation). Not an external AI; always verify the source listing."
+  },
+  "companies": {
+    "title": "Companies",
+    "subtitle": "Registered companies and Senegalese companies.",
+    "senegal": "Senegalese companies",
+    "international": "International & aggregated companies",
+    "verified": "Verified",
+    "pending": "Pending verification",
+    "offersCount": "listing(s)"
   },
   "theme": {
     "button": "Colors",

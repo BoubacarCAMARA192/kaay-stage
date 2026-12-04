@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { OfferCard } from "@/components/offer-card";
 import { formatDate, formatMoney } from "@/lib/format";
+import { stripHtml } from "@/server/aggregation/html";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/server/auth/session";
 import {
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!offer) return {};
   return {
     title: `${offer.title} — ${offer.company.name}`,
-    description: offer.description.slice(0, 160),
+    description: stripHtml(offer.description).slice(0, 160),
     alternates: {
       canonical: `/${locale}/offers/${offer.slug}`,
     },
@@ -216,7 +217,7 @@ export default async function OfferDetailPage({ params, searchParams }: Props) {
           <Card>
             <h2 className="text-lg font-semibold text-slate-900">{t("overview")}</h2>
             <div className="prose prose-sm mt-3 max-w-none whitespace-pre-line text-slate-700">
-              {offer.description}
+              {stripHtml(offer.description)}
             </div>
             {offer.requiredProfile ? (
               <>
@@ -224,7 +225,7 @@ export default async function OfferDetailPage({ params, searchParams }: Props) {
                   {t("requiredProfile")}
                 </h2>
                 <div className="mt-2 whitespace-pre-line text-sm text-slate-700">
-                  {offer.requiredProfile}
+                  {stripHtml(offer.requiredProfile)}
                 </div>
               </>
             ) : null}

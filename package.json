@@ -15,6 +15,7 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "seed:accounts": "tsx scripts/seed-accounts.ts",
+    "seed:senegal": "tsx scripts/seed-senegal.ts",
     "sync:offers": "tsx scripts/sync-offers.ts",
     "test": "vitest run",
     "test:watch": "vitest",

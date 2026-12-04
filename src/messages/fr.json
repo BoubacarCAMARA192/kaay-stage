@@ -30,6 +30,7 @@
     "home": "Accueil",
     "offers": "Stages",
     "sunuLiguey": "Sunu Liguey",
+    "companies": "Entreprises",
     "forStudents": "Étudiants",
     "forCompanies": "Entreprises",
     "notifications": "Notifications",
@@ -351,6 +352,15 @@
     "applyDirect": "Postuler directement",
     "error": "Une erreur est survenue.",
     "disclaimer": "Assistant intelligent (recherche + orientation). Pas une IA externe ; vérifie toujours l'annonce source."
+  },
+  "companies": {
+    "title": "Entreprises",
+    "subtitle": "Entreprises inscrites et entreprises sénégalaises.",
+    "senegal": "Entreprises sénégalaises",
+    "international": "Entreprises internationales & agrégées",
+    "verified": "Vérifiée",
+    "pending": "En attente de vérification",
+    "offersCount": "annonce(s)"
   },
   "theme": {
     "button": "Couleurs",
