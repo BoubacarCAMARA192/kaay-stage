@@ -207,6 +207,7 @@
     "city": "City",
     "cv": "CV",
     "coverLetter": "Cover letter",
+    "photo": "Photo (URL)",
     "uploadPdf": "Upload a PDF (max 5 MB)",
     "saveProfile": "Save profile",
     "saved": "Profile saved.",
@@ -410,7 +411,7 @@
     "letterInternship": "Desired internship / role",
     "letterDetails": "Details (optional)",
     "letterCta": "Generate letter",
-    "cvGenTitle": "Sunu CV",
+    "cvGenTitle": "CV",
     "cvGenHint": "Sunu CV: AI generates a complete, editable, savable, PDF-exportable CV from your profile and details.",
     "cvGenDetails": "Details (experience, projects, skills, languages…)",
     "cvGenCta": "Create my CV",
@@ -438,6 +439,22 @@
     "empty": "No CV generated yet.",
     "pdf": "PDF",
     "delete": "Delete"
+  },
+  "recutConnect": {
+    "title": "RECUT CONNECT",
+    "intro": "All profiles looking for an internship and/or a job. First name, last name, education, skills, location, photo, LinkedIn.",
+    "empty": "No profiles yet.",
+    "location": "Location",
+    "bio": "Bio / skills",
+    "join": "Create my student profile",
+    "level": {
+      "HIGH_SCHOOL": "High school",
+      "BACHELOR": "Bachelor",
+      "MASTER": "Master",
+      "ENGINEERING": "Engineering",
+      "PHD": "PhD",
+      "OTHER": "Other"
+    }
   },
   "theme": {
     "button": "Colors",

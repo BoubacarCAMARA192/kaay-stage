@@ -186,6 +186,7 @@ model Student {
   graduationYear        Int?
   linkedinUrl           String?
   portfolioUrl          String?
+  photoUrl              String?
   countryId             String?
   cityId                String?
   cvDocumentId          String?

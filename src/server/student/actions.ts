@@ -42,6 +42,7 @@ export async function updateStudentProfileAction(
     cityName: optional(formData.get("cityName")),
     linkedinUrl: optional(formData.get("linkedinUrl")),
     portfolioUrl: optional(formData.get("portfolioUrl")),
+    photoUrl: optional(formData.get("photoUrl")),
   });
 
   if (!parsed.success) {
@@ -90,6 +91,7 @@ export async function updateStudentProfileAction(
           cityId,
           linkedinUrl: parsed.data.linkedinUrl || null,
           portfolioUrl: parsed.data.portfolioUrl || null,
+          photoUrl: parsed.data.photoUrl || null,
           cvDocumentId,
           coverLetterDocumentId,
         },

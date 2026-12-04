@@ -207,6 +207,7 @@
     "city": "Ville",
     "cv": "CV",
     "coverLetter": "Lettre de motivation",
+    "photo": "Photo (URL)",
     "uploadPdf": "Télécharger un PDF (max 5 Mo)",
     "saveProfile": "Enregistrer le profil",
     "saved": "Profil enregistré.",
@@ -410,7 +411,7 @@
     "letterInternship": "Stage / poste souhaité",
     "letterDetails": "Précisions (optionnel)",
     "letterCta": "Générer la lettre",
-    "cvGenTitle": "Sunu CV",
+    "cvGenTitle": "CV",
     "cvGenHint": "Sunu CV : l'IA génère un CV complet, éditable, sauvegardable et exportable en PDF à partir de ton profil et de tes précisions.",
     "cvGenDetails": "Précisions (expériences, projets, compétences, langues…)",
     "cvGenCta": "Créer mon CV",
@@ -438,6 +439,22 @@
     "empty": "Aucun CV généré pour le moment.",
     "pdf": "PDF",
     "delete": "Supprimer"
+  },
+  "recutConnect": {
+    "title": "RECUT CONNECT",
+    "intro": "Tous les profils à la recherche d'un stage et/ou d'un emploi. Nom, prénom, formation, compétences, localisation, photo, LinkedIn.",
+    "empty": "Aucun profil pour le moment.",
+    "location": "Localisation",
+    "bio": "Bio / compétences",
+    "join": "Créer mon profil étudiant",
+    "level": {
+      "HIGH_SCHOOL": "Lycée",
+      "BACHELOR": "Licence",
+      "MASTER": "Master",
+      "ENGINEERING": "Ingénierie",
+      "PHD": "Doctorat",
+      "OTHER": "Autre"
+    }
   },
   "theme": {
     "button": "Couleurs",

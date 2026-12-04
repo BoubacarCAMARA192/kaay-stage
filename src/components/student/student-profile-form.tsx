@@ -118,6 +118,10 @@ export function StudentProfileForm({
         <Input id="cityName" name="cityName" defaultValue={cityName} />
       </Field>
 
+      <Field label={t("photo")} htmlFor="photoUrl">
+        <Input id="photoUrl" name="photoUrl" type="url" defaultValue={student.photoUrl ?? ""} />
+      </Field>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="LinkedIn" htmlFor="linkedinUrl">
           <Input id="linkedinUrl" name="linkedinUrl" type="url" defaultValue={student.linkedinUrl ?? ""} />

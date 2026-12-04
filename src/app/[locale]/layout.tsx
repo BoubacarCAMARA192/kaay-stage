@@ -98,6 +98,9 @@ export default async function LocaleLayout({
                       {t("mesCv")}
                     </Link>
                   ) : null}
+                  <Link href="/recut-connect" className="rounded px-2.5 py-1.5 font-semibold text-emerald-800 hover:bg-slate-100">
+                    RECUT CONNECT
+                  </Link>
                   {user?.role === "STUDENT" ? (
                     <>
                       <Link
