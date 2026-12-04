@@ -1,4 +1,4 @@
-import "server-only";
+
 
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 
@@ -9,7 +9,7 @@ export function geminiConfigured(): boolean {
 }
 
 export function geminiModel(): string {
-  return process.env.GEMINI_MODEL ?? "gemini-1.5-flash";
+  return process.env.GEMINI_MODEL ?? "gemini-flash-lite-latest";
 }
 
 export async function geminiGenerate(opts: {
