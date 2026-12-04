@@ -225,7 +225,7 @@ Kaay Stage peut agréger des annonces à jour depuis des plateformes externes, e
 - Connecteurs inclus (APIs publiques sans clé) : **Remotive**, **Arbeitnow**. Ajouter un connecteur = implémenter `JobSource` et l'enregistrer dans `src/server/aggregation/sources/index.ts`.
 - Synchronisation : `npm run sync:offers`, ou route `GET /api/cron/sync-offers` protégée par `Authorization: Bearer $CRON_SECRET`. Un cron Vercel horaire est configuré dans `vercel.json`. Renseigner `CRON_SECRET` côté Vercel.
 - Les annonces externes sont marquées (`sourcePlatform`, `sourceUrl`, `sourceExternalId`, `syncedAt`), liées à une entreprise agrégée, **rendent vers la plateforme source** (pas de candidature interne), et sont clôturées quand elles disparaissent de la source.
-- `AGGREGATION_INTERNSHIPS_ONLY=true` (défaut) ne retient que les annonces qui ressemblent à des stages ; `=false` ingère tout. `AGGREGATION_REMOTIVE_ENABLED` / `AGGREGATION_ARBEITNOW_ENABLED=false` pour désactiver un connecteur.
+- `AGGREGATION_INTERNSHIPS_ONLY=true` ne retient que les annonces qui ressemblent à des stages ; par défaut on ingère stages **et** emplois (tag `kind`). `AGGREGATION_REMOTIVE_ENABLED` / `AGGREGATION_ARBEITNOW_ENABLED=false` pour désactiver un connecteur.
 
 **Réalité des sources** : aucune API publique sans clé ne garantit *toutes* les annonces de stages *de toutes* les plateformes *dans tous les domaines*. Les connecteurs intégrés couvrent les sources sans clé disponibles ; les autres plateformes (Adzuna, JSearch/RapidAPI, France Travail, LinkedIn, Indeed, Internshala…) nécessitent des clés API/partenariats et peuvent être ajoutées comme connecteurs.
 
