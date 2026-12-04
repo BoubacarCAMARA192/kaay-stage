@@ -1,0 +1,396 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  COMPANY
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum CompanyVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum StudyLevel {
+  HIGH_SCHOOL
+  BACHELOR
+  MASTER
+  ENGINEERING
+  PHD
+  OTHER
+}
+
+enum WorkType {
+  ONSITE
+  REMOTE
+  HYBRID
+}
+
+enum OfferStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  CLOSED
+  REJECTED
+  ARCHIVED
+}
+
+enum ApplicationStatus {
+  SENT
+  IN_REVIEW
+  PRESELECTED
+  INTERVIEW
+  ACCEPTED
+  REFUSED
+}
+
+enum DocumentKind {
+  CV
+  COVER_LETTER
+  ADDITIONAL
+  LOGO
+}
+
+enum NotificationType {
+  NEW_OFFER
+  APPLICATION_SENT
+  APPLICATION_STATUS_CHANGED
+  NEW_APPLICATION
+  DEADLINE_REMINDER
+  SYSTEM
+}
+
+enum ReportTarget {
+  OFFER
+  USER
+  COMPANY
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWING
+  RESOLVED
+  DISMISSED
+}
+
+model Country {
+  id           String   @id @default(cuid())
+  iso2         String   @unique
+  iso3         String   @unique
+  name         String
+  phonePrefix  String
+  currencyCode String
+  timezone     String
+  createdAt    DateTime @default(now())
+
+  users     User[]
+  companies Company[]
+  offers    Offer[]
+  cities    City[]
+  students  Student[]
+
+  @@index([name])
+}
+
+model City {
+  id        String   @id @default(cuid())
+  countryId String
+  name      String
+  region    String?
+  latitude  Float?
+  longitude Float?
+  createdAt DateTime @default(now())
+
+  country   Country   @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  offers    Offer[]
+  users     User[]
+  companies Company[]
+  students  Student[]
+
+  @@unique([countryId, name])
+  @@index([countryId])
+  @@index([name])
+}
+
+model User {
+  id               String     @id @default(cuid())
+  email            String     @unique
+  emailVerified    DateTime?
+  passwordHash     String
+  role             Role       @default(STUDENT)
+  status           UserStatus @default(PENDING_VERIFICATION)
+  locale           String     @default("fr")
+  timezone         String     @default("Africa/Dakar")
+  countryId        String?
+  cityId           String?
+  phone            String?
+  phoneCountryIso2 String?
+  consentGivenAt   DateTime?
+  lastLoginAt      DateTime?
+  sessionVersion   Int        @default(0)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  country Country? @relation(fields: [countryId], references: [id], onDelete: SetNull)
+  city    City?    @relation(fields: [cityId], references: [id], onDelete: SetNull)
+
+  student Student?
+  company Company?
+
+  documents               Document[]
+  notifications           Notification[]
+  reportsCreated          Report[]                 @relation("ReportReporter")
+  reportsResolved         Report[]                 @relation("ReportResolvedBy")
+  emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens     PasswordResetToken[]
+
+  @@index([email])
+  @@index([role])
+  @@index([status])
+  @@index([countryId])
+  @@index([cityId])
+}
+
+model Student {
+  id                    String     @id @default(cuid())
+  userId                String     @unique
+  firstName             String
+  lastName              String
+  phone                 String?
+  phoneCountryIso2      String?
+  bio                   String?
+  formation             String?
+  filiere               String?
+  level                 StudyLevel @default(OTHER)
+  university            String?
+  graduationYear        Int?
+  linkedinUrl           String?
+  portfolioUrl          String?
+  countryId             String?
+  cityId                String?
+  cvDocumentId          String?
+  coverLetterDocumentId String?
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  country Country? @relation(fields: [countryId], references: [id], onDelete: SetNull)
+  city    City?    @relation(fields: [cityId], references: [id], onDelete: SetNull)
+
+  applications Application[]
+  favorites    Favorite[]
+
+  @@index([userId])
+  @@index([countryId])
+  @@index([cityId])
+  @@index([level])
+}
+
+model Company {
+  id                 String                    @id @default(cuid())
+  userId             String                    @unique
+  name               String
+  legalName          String?
+  email              String?
+  phone              String?
+  phoneCountryIso2   String?
+  website            String?
+  description        String?
+  industry           String?
+  size               String?
+  logoDocumentId     String?
+  countryId          String?
+  cityId             String?
+  verificationStatus CompanyVerificationStatus @default(PENDING)
+  verifiedAt         DateTime?
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  country Country? @relation(fields: [countryId], references: [id], onDelete: SetNull)
+  city    City?    @relation(fields: [cityId], references: [id], onDelete: SetNull)
+
+  offers Offer[]
+
+  @@index([userId])
+  @@index([name])
+  @@index([countryId])
+  @@index([cityId])
+  @@index([verificationStatus])
+}
+
+model Offer {
+  id              String      @id @default(cuid())
+  companyId       String
+  title           String
+  slug            String      @unique
+  domain          String
+  description     String
+  requiredProfile String?
+  countryId       String
+  cityId          String?
+  locationText    String?
+  duration        String
+  durationWeeks   Int?
+  startDate       DateTime?
+  deadline        DateTime
+  paid            Boolean     @default(false)
+  salaryAmount    Float?
+  salaryCurrency  String?
+  type            WorkType    @default(ONSITE)
+  level           StudyLevel  @default(OTHER)
+  status          OfferStatus @default(DRAFT)
+  publishedAt     DateTime?
+  closedAt        DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  country Country @relation(fields: [countryId], references: [id], onDelete: Restrict)
+  city    City?   @relation(fields: [cityId], references: [id], onDelete: SetNull)
+
+  applications Application[]
+  favorites    Favorite[]
+
+  @@index([companyId])
+  @@index([countryId])
+  @@index([cityId])
+  @@index([domain])
+  @@index([type])
+  @@index([level])
+  @@index([status])
+  @@index([deadline])
+  @@index([publishedAt])
+  @@index([title])
+  @@index([createdAt])
+}
+
+model Application {
+  id                    String            @id @default(cuid())
+  offerId               String
+  studentId             String
+  status                ApplicationStatus @default(SENT)
+  coverLetterText       String?
+  cvDocumentId          String?
+  coverLetterDocumentId String?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  offer   Offer   @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([offerId, studentId])
+  @@index([offerId])
+  @@index([studentId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Document {
+  id           String       @id @default(cuid())
+  userId       String
+  kind         DocumentKind
+  storageKey   String
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  createdAt    DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([kind])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType
+  title     String
+  body      String
+  data      String?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type])
+  @@index([readAt])
+  @@index([createdAt])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  studentId String
+  offerId   String
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  offer   Offer   @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, offerId])
+  @@index([studentId])
+  @@index([offerId])
+}
+
+model Report {
+  id           String       @id @default(cuid())
+  reporterId   String
+  targetType   ReportTarget
+  targetId     String
+  reason       String
+  details      String?
+  status       ReportStatus @default(OPEN)
+  createdAt    DateTime     @default(now())
+  resolvedAt   DateTime?
+  resolvedById String?
+
+  reporter   User  @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  resolvedBy User? @relation("ReportResolvedBy", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  @@index([reporterId])
+  @@index([targetType])
+  @@index([targetId])
+  @@index([status])
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

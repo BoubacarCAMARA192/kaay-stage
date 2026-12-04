@@ -1,0 +1,184 @@
+import type { Metadata } from "next";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { getCurrentUser } from "@/server/auth/session";
+import { getUnreadNotificationCount } from "@/server/offers/queries";
+import { logoutAction } from "@/server/auth/actions";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { buttonVariants } from "@/components/ui/button";
+import "../globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Kaay Stage",
+    template: "%s · Kaay Stage",
+  },
+  description:
+    "Kaay Stage — Trouve ton stage. Construis ton avenir. Plateforme internationale de stages.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+};
+
+const rtlLocales = new Set(["ar"]);
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+  const messages = await getMessages();
+  const t = await getTranslations("nav");
+  const tc = await getTranslations("common");
+  const user = await getCurrentUser();
+  const unread = user ? await getUnreadNotificationCount(user.id) : 0;
+
+  return (
+    <html lang={locale} dir={rtlLocales.has(locale) ? "rtl" : "ltr"}>
+      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+        <NextIntlClientProvider messages={messages}>
+          <a href="#main" className="sr-only focus:not-sr-only">
+            {tc("appName")}
+          </a>
+          <div className="flex min-h-screen flex-col">
+            <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+              <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
+                <Link
+                  href="/"
+                  className="text-lg font-bold tracking-tight text-emerald-800"
+                >
+                  Kaay <span className="text-amber-500">Stage</span>
+                </Link>
+
+                <nav className="order-3 flex w-full flex-wrap items-center gap-1 text-sm md:order-2 md:w-auto">
+                  <Link
+                    href="/offers"
+                    className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
+                  >
+                    {t("offers")}
+                  </Link>
+                  {user?.role === "STUDENT" ? (
+                    <>
+                      <Link
+                        href="/applications"
+                        className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
+                      >
+                        {t("applications")}
+                      </Link>
+                      <Link
+                        href="/favorites"
+                        className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
+                      >
+                        {t("favorites")}
+                      </Link>
+                    </>
+                  ) : null}
+                  {user?.role === "COMPANY" ? (
+                    <>
+                      <Link
+                        href="/company/offers"
+                        className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
+                      >
+                        {t("myOffers")}
+                      </Link>
+                      <Link
+                        href="/company/candidates"
+                        className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
+                      >
+                        {t("candidates")}
+                      </Link>
+                    </>
+                  ) : null}
+                  {user?.role === "ADMIN" ? (
+                    <Link
+                      href="/admin"
+                      className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
+                    >
+                      {t("admin")}
+                    </Link>
+                  ) : null}
+                </nav>
+
+                <div className="ms-auto flex items-center gap-2">
+                  <LanguageSwitcher />
+                  {user ? (
+                    <>
+                      <Link
+                        href="/notifications"
+                        className="relative rounded px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100"
+                      >
+                        {t("notifications")}
+                        {unread > 0 ? (
+                          <span className="absolute -end-1 -top-1 rounded-full bg-amber-500 px-1.5 text-[10px] font-bold text-white">
+                            {unread}
+                          </span>
+                        ) : null}
+                      </Link>
+                      <Link
+                        href="/dashboard"
+                        className={buttonVariants({ variant: "outline", size: "sm" })}
+                      >
+                        {t("dashboard")}
+                      </Link>
+                      <form action={logoutAction}>
+                        <input type="hidden" name="locale" value={locale} />
+                        <button
+                          type="submit"
+                          className={buttonVariants({ variant: "ghost", size: "sm" })}
+                        >
+                          {tc("logout")}
+                        </button>
+                      </form>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        href="/login"
+                        className={buttonVariants({ variant: "ghost", size: "sm" })}
+                      >
+                        {tc("login")}
+                      </Link>
+                      <Link
+                        href="/register"
+                        className={buttonVariants({ variant: "primary", size: "sm" })}
+                      >
+                        {tc("register")}
+                      </Link>
+                    </>
+                  )}
+                </div>
+              </div>
+            </header>
+
+            <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+              {children}
+            </main>
+
+            <footer className="border-t border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">
+              <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
+                <p>© {new Date().getFullYear()} Kaay Stage</p>
+                <div className="flex gap-4">
+                  <Link href="/privacy" className="hover:text-slate-800">
+                    {t("privacy")}
+                  </Link>
+                  <Link href="/terms" className="hover:text-slate-800">
+                    {t("terms")}
+                  </Link>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
