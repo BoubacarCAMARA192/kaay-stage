@@ -40,7 +40,9 @@ export async function POST(request: Request) {
     const cv = await generateCv({ profile, details, locale });
     if (!cv) return NextResponse.json({ error: "gemini not configured (GEMINI_API_KEY)" }, { status: 503 });
     return NextResponse.json({ cv });
-  } catch {
-    return NextResponse.json({ error: "generation failed" }, { status: 502 });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error("cv/generate failed", detail);
+    return NextResponse.json({ error: "generation failed", detail }, { status: 502 });
   }
 }

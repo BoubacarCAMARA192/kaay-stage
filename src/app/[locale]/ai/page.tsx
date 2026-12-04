@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { redirect } from "next/navigation";
 import { AiStudio } from "@/components/ai-studio";
+import { getCurrentUser } from "@/server/auth/session";
 
 export async function generateMetadata({
   params,
@@ -16,6 +18,10 @@ export default async function AiPage({ params }: { params: Promise<{ locale: str
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("ai");
+
+  const user = await getCurrentUser();
+  if (!user) redirect(`/${locale}/login`);
+  if (user.role !== "STUDENT") redirect(`/${locale}/dashboard`);
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
