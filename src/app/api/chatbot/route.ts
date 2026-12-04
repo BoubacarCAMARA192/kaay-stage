@@ -16,6 +16,15 @@ export async function POST(request: Request) {
   const message = typeof body.message === "string" ? body.message.slice(0, MAX_MESSAGE_LENGTH) : "";
   const locale = body.locale === "en" ? "en" : "fr";
 
+  const audioRaw = body as { audio?: { data?: unknown; mimeType?: unknown } };
+  const audio =
+    audioRaw.audio &&
+    typeof audioRaw.audio.data === "string" &&
+    typeof audioRaw.audio.mimeType === "string" &&
+    audioRaw.audio.data.length > 0
+      ? { data: audioRaw.audio.data, mimeType: audioRaw.audio.mimeType }
+      : undefined;
+
   const history: ChatbotMessage[] = Array.isArray(body.history)
     ? (body.history as ChatbotMessage[])
         .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
@@ -23,7 +32,7 @@ export async function POST(request: Request) {
     : [];
 
   try {
-    const result = await chatbotReply({ message, history, locale });
+    const result = await chatbotReply({ message, history, locale, audio });
     return NextResponse.json(result);
   } catch {
     return NextResponse.json(

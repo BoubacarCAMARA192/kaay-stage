@@ -25,7 +25,11 @@ export function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [recording, setRecording] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const streamRef = useRef<MediaStream | null>(null);
 
   async function send() {
     const text = input.trim();
@@ -56,6 +60,78 @@ export function Chatbot() {
       requestAnimationFrame(() => {
         scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
       });
+    }
+  }
+
+  async function sendAudio(base64: string, mimeType: string) {
+    const label = t("voiceNote");
+    const nextMessages: Message[] = [...messages, { role: "user", content: label }];
+    setMessages(nextMessages);
+    setLoading(true);
+    try {
+      const response = await fetch("/api/chatbot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "",
+          locale,
+          history: messages.map((m) => ({ role: m.role, content: m.content })),
+          audio: { data: base64, mimeType },
+        }),
+      });
+      const data = (await response.json()) as { reply: string; offers?: Offer[] };
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: data.reply ?? "", offers: data.offers ?? [] },
+      ]);
+    } catch {
+      setMessages((prev) => [...prev, { role: "assistant", content: t("error") }]);
+    } finally {
+      setLoading(false);
+      requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight }));
+    }
+  }
+
+  function blobToBase64(blob: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const result = String(reader.result ?? "");
+        resolve(result.includes(",") ? result.split(",")[1] : result);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function toggleRecording() {
+    if (recording) {
+      recorderRef.current?.stop();
+      setRecording(false);
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current = [];
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      };
+      recorder.onstop = async () => {
+        const mimeType = recorder.mimeType || "audio/webm";
+        const blob = new Blob(chunksRef.current, { type: mimeType });
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        const base64 = await blobToBase64(blob);
+        await sendAudio(base64, mimeType);
+      };
+      recorder.start();
+      setRecording(true);
+    } catch {
+      setMessages((prev) => [...prev, { role: "assistant", content: t("voiceUnavailable") }]);
+      setRecording(false);
     }
   }
 
@@ -121,6 +197,16 @@ export function Chatbot() {
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
               aria-label={t("placeholder")}
             />
+            <button
+              type="button"
+              onClick={toggleRecording}
+              disabled={loading}
+              aria-label={recording ? t("stopRecording") : t("recordVoice")}
+              title={recording ? t("stopRecording") : t("recordVoice")}
+              className={`rounded-lg px-3 py-2 text-sm font-medium text-white disabled:opacity-50 ${recording ? "bg-red-600 hover:bg-red-700" : "bg-slate-700 hover:bg-slate-800"}`}
+            >
+              {recording ? "■" : "🎤"}
+            </button>
             <button
               type="button"
               onClick={send}

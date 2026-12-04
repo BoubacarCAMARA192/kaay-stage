@@ -11,34 +11,34 @@ const adapter = new PrismaPg({
 });
 const db = new PrismaClient({ adapter });
 
-const SENEGAL_COMPANIES = [
-  "Sonatel",
-  "Orange Sénégal",
-  "Free Sénégal",
-  "Expresso Sénégal",
-  "Airtel Sénégal",
-  "Senelec",
-  "Petrosen",
-  "SAR",
-  "Port Autonome de Dakar",
-  "La Poste du Sénégal",
-  "Banque de l'Habitat du Sénégal",
-  "Banque Atlantique Sénégal",
-  "CBAO Groupe Attijariwafa Bank",
-  "Ecobank Sénégal",
-  "SGBS",
-  "Sunu Assurances",
-  "NSIA Sénégal",
-  "TotalEnergies Sénégal",
-  "Teyliom",
-  "Senagri",
-  "UCAD",
-  "CRC",
-  "BICIS",
-  "Axian Telecom",
-  "Yas",
-  "Wave Sénégal",
-  "Afriland First Bank Sénégal",
+const SENEGAL_COMPANIES: Array<{ name: string; industry: string }> = [
+  { name: "Sonatel", industry: "Tech" },
+  { name: "Orange Sénégal", industry: "Tech" },
+  { name: "Free Sénégal", industry: "Tech" },
+  { name: "Expresso Sénégal", industry: "Tech" },
+  { name: "Airtel Sénégal", industry: "Tech" },
+  { name: "Wave Sénégal", industry: "Tech" },
+  { name: "Yas", industry: "Tech" },
+  { name: "BICIS", industry: "Tech" },
+  { name: "Axian Telecom", industry: "Tech" },
+  { name: "Teyliom", industry: "Tech" },
+  { name: "Senelec", industry: "Énergie" },
+  { name: "Petrosen", industry: "Énergie" },
+  { name: "SAR", industry: "Énergie" },
+  { name: "TotalEnergies Sénégal", industry: "Énergie" },
+  { name: "Port Autonome de Dakar", industry: "Transport" },
+  { name: "La Poste du Sénégal", industry: "Services" },
+  { name: "Banque de l'Habitat du Sénégal", industry: "Finance" },
+  { name: "Banque Atlantique Sénégal", industry: "Finance" },
+  { name: "CBAO Groupe Attijariwafa Bank", industry: "Finance" },
+  { name: "Ecobank Sénégal", industry: "Finance" },
+  { name: "SGBS", industry: "Finance" },
+  { name: "Afriland First Bank Sénégal", industry: "Finance" },
+  { name: "Sunu Assurances", industry: "Assurance" },
+  { name: "NSIA Sénégal", industry: "Assurance" },
+  { name: "Senagri", industry: "Agriculture" },
+  { name: "UCAD", industry: "Éducation" },
+  { name: "CRC", industry: "Recherche" },
 ];
 
 async function main() {
@@ -62,11 +62,16 @@ async function main() {
   });
 
   let created = 0;
-  for (const name of SENEGAL_COMPANIES) {
+  for (const { name, industry } of SENEGAL_COMPANIES) {
     const existing = await db.company.findFirst({
       where: { name: { equals: name, mode: "insensitive" } },
     });
-    if (existing) continue;
+    if (existing) {
+      if (existing.industry === "Autre" || !existing.industry) {
+        await db.company.update({ where: { id: existing.id }, data: { industry } });
+      }
+      continue;
+    }
 
     const slug = slugify(name) || "entreprise";
     const email = `${slug}@sn.kaay-stage.local`;
@@ -91,7 +96,7 @@ async function main() {
       data: {
         userId: user.id,
         name,
-        industry: "Autre",
+        industry,
         countryId: country.id,
         cityId: dakar.id,
         verificationStatus: "PENDING",

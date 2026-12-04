@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
+import { geminiConfigured, geminiGenerate, type GeminiPart } from "@/server/gemini";
 
 export type ChatbotMessage = { role: "user" | "assistant"; content: string };
 
@@ -15,6 +16,8 @@ export type ChatbotOffer = {
 };
 
 export type ChatbotReply = { reply: string; offers: ChatbotOffer[] };
+
+export type ChatbotAudio = { data: string; mimeType: string };
 
 const FR = "fr";
 
@@ -71,14 +74,32 @@ export async function chatbotReply(opts: {
   message: string;
   history?: ChatbotMessage[];
   locale?: string;
+  audio?: ChatbotAudio;
 }): Promise<ChatbotReply> {
   const locale = opts.locale === "en" ? "en" : FR;
   const fr = locale === FR;
   const msg = opts.message.trim();
   const norm = normalize(msg);
 
+  if (geminiConfigured() && (msg || opts.audio)) {
+    try {
+      const gemini = await answerWithGemini(opts, locale, msg);
+      if (gemini) return gemini;
+    } catch {
+    }
+  }
+
   if (!msg) {
-    return { reply: fr ? "Pose-moi une question." : "Ask me anything.", offers: [] };
+    return {
+      reply: opts.audio
+        ? fr
+          ? "Note vocale reçue, mais l'IA (Gemini) n'est pas configurée (GEMINI_API_KEY). Réessaie en texte."
+          : "Voice note received, but AI (Gemini) isn't configured (GEMINI_API_KEY). Try text."
+        : fr
+          ? "Pose-moi une question."
+          : "Ask me anything.",
+      offers: [],
+    };
   }
 
   if (has(norm, "bonjour", "salut", "hello", "hi", "hey", "bonsoir")) {
@@ -144,4 +165,64 @@ export async function chatbotReply(opts: {
       : "No exact match. Try another keyword (domain, city, country, company). See Sunu Liguey for everything in real time.",
     offers: await searchOffers("", 3),
   };
+}
+
+async function answerWithGemini(
+  opts: { message: string; history?: ChatbotMessage[]; locale?: string; audio?: ChatbotAudio },
+  locale: string,
+  msg: string,
+): Promise<ChatbotReply | null> {
+  const fr = locale === FR;
+  const norm = normalize(msg);
+  const wantsJobs = has(norm, "emploi", "job", "employ", "cdi", "cdd", "salari");
+  const kind = wantsJobs ? undefined : ("INTERNSHIP" as const);
+
+  const keyword = msg
+    .replace(/\b(je|cherche|un|une|des|le|la|les|de|du|en|sur|stage|stages|emploi|emplois|poste|pour|etudiant|étudiant|student|i|am|a|an|the|looking|for|in|at|and)\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const offers = await searchOffers(keyword || msg, 5, kind);
+
+  const context = offers.length
+    ? offers
+        .map(
+          (o, i) =>
+            `${i + 1}. ${o.title} — ${o.company} — ${o.domain} — ${o.location || "?"} — ` +
+            `${o.sourcePlatform} — appliquer: ${o.applyUrl || `/offers/${o.slug}`}`,
+        )
+        .join("\n")
+    : fr
+      ? "Aucune annonce correspondante dans la base."
+      : "No matching listing in the database.";
+
+  const systemInstruction = [
+    `Tu es « Kaay Stage », assistant d'orientation et de recherche de stages/emplois.`,
+    `Réponds ${fr ? "en français" : "in English"}, concis, utile, honnête.`,
+    `Tu peux transcrire une NOTE VOCALE (audio) si fournie et y répondre.`,
+    `Appuie-toi UNIQUEMENT sur le CONTEXTE d'annonces ci-dessous ; n'invente ni annonce ni lien.`,
+    `Si rien ne correspond, dis-le et propose Sunu Liguey ou d'affiner les mots-clés.`,
+    `Mentionne la localisation, les modalités et les critères de sélection quand disponibles.`,
+    `CONTEXTE:\n${context}`,
+  ].join("\n");
+
+  const history = (opts.history ?? []).map((m) => ({
+    role: m.role === "assistant" ? ("model" as const) : ("user" as const),
+    parts: [{ text: m.content }],
+  }));
+
+  const parts: GeminiPart[] = [];
+  if (opts.audio) {
+    parts.push({ inline_data: { mime_type: opts.audio.mimeType, data: opts.audio.data } });
+  }
+  parts.push({ text: msg || (fr ? "Transcris cette note vocale et réponds." : "Transcribe this voice note and answer.") });
+
+  const text = await geminiGenerate({
+    systemInstruction,
+    contents: [...history, { role: "user", parts }],
+    temperature: 0.4,
+  });
+
+  if (!text) return null;
+  return { reply: text, offers };
 }
