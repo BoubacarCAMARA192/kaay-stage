@@ -14,6 +14,7 @@ export function AiStudio({ locale }: { locale: string }) {
   const [recommendation, setRecommendation] = useState("");
   const [letter, setLetter] = useState("");
   const [cv, setCv] = useState("");
+  const [savedCvId, setSavedCvId] = useState<string | null>(null);
   const [prep, setPrep] = useState("");
   const [loading, setLoading] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -108,11 +109,25 @@ export function AiStudio({ locale }: { locale: string }) {
       const response = await fetch("/api/cv/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ details: String(formData.get("details") ?? ""), locale }),
+        body: JSON.stringify({
+          nom: String(formData.get("nom") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          telephone: String(formData.get("telephone") ?? ""),
+          formation: String(formData.get("formation") ?? ""),
+          experience: String(formData.get("experience") ?? ""),
+          competences: String(formData.get("competences") ?? ""),
+          langues: String(formData.get("langues") ?? ""),
+          objectif: String(formData.get("objectif") ?? ""),
+          details: String(formData.get("details") ?? ""),
+          consent: formData.get("consent") === "on",
+          locale,
+        }),
       });
-      const data = (await response.json()) as { cv?: string; error?: string };
-      if (data.cv) setCv(data.cv);
-      else setError(data.error ?? t("error"));
+      const data = (await response.json()) as { cv?: string; id?: string; error?: string };
+      if (data.cv) {
+        setCv(data.cv);
+        setSavedCvId(data.id ?? null);
+      } else setError(data.error ?? t("error"));
     } catch {
       setError(t("error"));
     } finally {
@@ -201,22 +216,81 @@ export function AiStudio({ locale }: { locale: string }) {
             void generateCv(new FormData(e.currentTarget));
           }}
         >
-          <Field label={t("cvGenDetails")} htmlFor="cvgen-details">
-            <Textarea id="cvgen-details" name="details" rows={4} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label={t("cvNom")} htmlFor="cvgen-nom">
+              <Input id="cvgen-nom" name="nom" required />
+            </Field>
+            <Field label={t("cvEmail")} htmlFor="cvgen-email">
+              <Input id="cvgen-email" name="email" type="email" />
+            </Field>
+            <Field label={t("cvTelephone")} htmlFor="cvgen-telephone">
+              <Input id="cvgen-telephone" name="telephone" />
+            </Field>
+            <Field label={t("cvLangues")} htmlFor="cvgen-langues">
+              <Input id="cvgen-langues" name="langues" />
+            </Field>
+          </div>
+          <Field label={t("cvFormation")} htmlFor="cvgen-formation">
+            <Textarea id="cvgen-formation" name="formation" rows={2} required />
           </Field>
+          <Field label={t("cvExperience")} htmlFor="cvgen-experience">
+            <Textarea id="cvgen-experience" name="experience" rows={3} />
+          </Field>
+          <Field label={t("cvCompetences")} htmlFor="cvgen-competences">
+            <Textarea id="cvgen-competences" name="competences" rows={2} required />
+          </Field>
+          <Field label={t("cvObjectif")} htmlFor="cvgen-objectif">
+            <Textarea id="cvgen-objectif" name="objectif" rows={2} />
+          </Field>
+          <Field label={t("cvGenDetails")} htmlFor="cvgen-details">
+            <Textarea id="cvgen-details" name="details" rows={3} />
+          </Field>
+          <label className="flex items-start gap-2 text-sm text-slate-700">
+            <input type="checkbox" name="consent" required className="mt-1" />
+            <span>{t("cvConsent")}</span>
+          </label>
           <Button type="submit" disabled={loading === "cvgen"}>
             {t("cvGenCta")}
           </Button>
         </form>
         {loading === "cvgen" ? <p className="text-sm text-slate-500">…</p> : null}
         {cv ? (
-          <Textarea
-            className="font-mono"
-            value={cv}
-            onChange={(e) => setCv(e.target.value)}
-            rows={18}
-            aria-label={t("cvGenTitle")}
-          />
+          <div className="space-y-2">
+            <Textarea
+              className="font-mono"
+              value={cv}
+              onChange={(e) => setCv(e.target.value)}
+              rows={18}
+              aria-label={t("cvGenTitle")}
+            />
+            <div className="flex flex-wrap gap-2">
+              {savedCvId ? (
+                <button
+                  type="button"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+                  onClick={async () => {
+                    if (!savedCvId) return;
+                    await fetch(`/api/cv/saved/${savedCvId}`, {
+                      method: "PATCH",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ contenu: cv }),
+                    });
+                  }}
+                >
+                  {t("cvGenSave")}
+                </button>
+              ) : null}
+              {savedCvId ? (
+                <a
+                  href={`/api/cv/pdf/${savedCvId}`}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800"
+                >
+                  {t("cvGenPdf")}
+                </a>
+              ) : null}
+            </div>
+            <p className="text-xs text-slate-500">{t("cvGenSaved")}</p>
+          </div>
         ) : null}
       </Card>
 

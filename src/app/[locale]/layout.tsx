@@ -89,6 +89,11 @@ export default async function LocaleLayout({
                     {t("ai")}
                   </Link>
                   {user?.role === "STUDENT" ? (
+                    <Link href="/mes-cv" className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100">
+                      {t("mesCv")}
+                    </Link>
+                  ) : null}
+                  {user?.role === "STUDENT" ? (
                     <>
                       <Link
                         href="/applications"

@@ -405,6 +405,17 @@ model AiUsage {
   @@index([userId])
 }
 
+model GeneratedCv {
+  id        String   @id @default(cuid())
+  userId    String
+  nom       String?
+  contenu   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, createdAt])
+}
+
 model EmailVerificationToken {
   id        String   @id @default(cuid())
   userId    String
