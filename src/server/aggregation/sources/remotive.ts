@@ -52,6 +52,9 @@ export const remotiveSource: JobSource = {
           publishedAt: publishedAt && !Number.isNaN(publishedAt.getTime()) ? publishedAt : undefined,
           url: job.url as string,
           tags: Array.isArray(job.tags) ? job.tags.slice(0, 20) : [],
+          isInternship:
+            (job.job_type ?? "").toLowerCase().includes("internship") ||
+            /\b(intern|internship|stage|stagiaire|apprenti|apprentice|trainee)\b/i.test(job.title ?? ""),
         };
       });
   },

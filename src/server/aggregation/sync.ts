@@ -153,16 +153,14 @@ export async function syncSource(source: JobSource) {
     });
   }
 
-  if (seenExternalIds.length > 0) {
-    await db.offer.updateMany({
-      where: {
-        sourcePlatform: source.key,
-        sourceExternalId: { notIn: seenExternalIds },
-        status: "PUBLISHED",
-      },
-      data: { status: "CLOSED", closedAt: new Date() },
-    });
-  }
+  await db.offer.updateMany({
+    where: {
+      sourcePlatform: source.key,
+      status: "PUBLISHED",
+      sourceExternalId: { notIn: seenExternalIds },
+    },
+    data: { status: "CLOSED", closedAt: new Date() },
+  });
 
   return { source: source.key, name: source.name, fetched: fetched.length, synced: offers.length };
 }

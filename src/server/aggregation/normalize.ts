@@ -1,27 +1,26 @@
 import type { ExternalOffer } from "./types";
 
-const INTERNSHIP_HINTS = [
-  "internship",
-  "intern",
-  "stage",
-  "stagiaire",
-  "apprentice",
-  "apprenti",
-  "apprentissage",
-  "apprenticeship",
-  "trainee",
-  "traineeship",
-  "praktikum",
-  "praktikant",
-  "werkstudent",
-  "werkstaetig",
-  "werkstätigkeit",
-  "berufseinstieg",
-  "hilfstaetigkeit",
-  "hilfstätigkeit",
-  "student",
-  "débutant",
-  "debutant",
+function normalize(text: string): string {
+  return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+const INTERNSHIP_PATTERNS: RegExp[] = [
+  /\bintern(ship|s)?\b/,
+  /\bstagiaires?\b/,
+  /\bstage[s]?\b/,
+  /\bapprenti(s|ce|sage)?\b/,
+  /\bapprentice(s)?\b/,
+  /\bapprenticeship\b/,
+  /\btrainee(s)?\b/,
+  /\btraineeship\b/,
+  /\bpraktik(um|ant|antin|umsvertrag)\b/,
+  /\bwerkstudent(en|in)?\b/,
+  /\bwerkstaetigkeit\b/,
+  /\bhilfstaetigkeit\b/,
+  /\bberufseinstieg\b/,
+  /\bstudent\b/,
+  /\bend of stud(y|ies)\b/,
+  /\bfin d[' ]etudes\b/,
 ];
 
 export function onlyInternships(): boolean {
@@ -29,19 +28,9 @@ export function onlyInternships(): boolean {
 }
 
 export function isInternshipOffer(offer: ExternalOffer): boolean {
-  const haystack = [
-    offer.title,
-    offer.description,
-    offer.domain,
-    ...(offer.tags ?? []),
-  ]
-    .join(" ")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-  return INTERNSHIP_HINTS.some((hint) =>
-    haystack.includes(hint.normalize("NFD").replace(/[\u0300-\u036f]/g, "")),
-  );
+  if (offer.isInternship === true) return true;
+  const haystack = [offer.title, offer.domain, ...(offer.tags ?? [])].map(normalize).join(" ");
+  return INTERNSHIP_PATTERNS.some((pattern) => pattern.test(haystack));
 }
 
 export function normalizeDomain(value: string | undefined | null, fallback = "Autre"): string {

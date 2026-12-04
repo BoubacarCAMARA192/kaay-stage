@@ -2,6 +2,31 @@ import { stripHtml } from "../html";
 import { normalizeDomain, truncate } from "../normalize";
 import type { ExternalOffer, JobSource } from "../types";
 
+const INTERNSHIP_TYPES = [
+  "internship",
+  "intern",
+  "apprenticeship",
+  "apprentice",
+  "praktikum",
+  "praktikumsvertrag",
+  "praktikant",
+  "praktikantin",
+  "werkstudent",
+  "werkstudentin",
+  "hilfstätigkeit",
+  "hilfstaetigkeit",
+  "student college",
+  "student school",
+  "berufseinstieg",
+];
+
+function isInternshipJob(job: ArbeitnowJob): boolean {
+  const types = (job.job_types ?? []).join(" ").toLowerCase();
+  if (INTERNSHIP_TYPES.some((type) => types.includes(type))) return true;
+  const title = (job.title ?? "").toLowerCase();
+  return /\b(intern|internship|stage|stagiaire|apprenti|apprentice|trainee|praktikum|werkstudent)\b/.test(title);
+}
+
 type ArbeitnowJob = {
   slug?: string;
   company_name?: string;
@@ -50,6 +75,7 @@ export const arbeitnowSource: JobSource = {
           publishedAt: publishedAt && !Number.isNaN(publishedAt.getTime()) ? publishedAt : undefined,
           url: job.url as string,
           tags: Array.isArray(job.tags) ? job.tags.slice(0, 20) : [],
+          isInternship: isInternshipJob(job),
         };
       });
   },

@@ -19,6 +19,7 @@ export type ExternalOffer = {
   publishedAt?: Date;
   url: string;
   tags?: string[];
+  isInternship?: boolean;
 };
 
 export interface JobSource {
