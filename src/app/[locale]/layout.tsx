@@ -68,7 +68,7 @@ export default async function LocaleLayout({
             <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
               <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
                 <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-emerald-800">
-                  <Image src="/kaay-stage-logo.png" alt="Kaay Stage" width={36} height={36} className="h-9 w-9 rounded" priority />
+                  <Image src="/kaay-stage-logo.png" alt="Kaay Stage" width={48} height={48} className="h-12 w-12 rounded" priority />
                   <span>
                     Kaay <span className="text-amber-500">Stage</span>
                   </span>
@@ -200,7 +200,10 @@ export default async function LocaleLayout({
 
             <footer className="border-t border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">
               <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-                <p>© {new Date().getFullYear()} Kaay Stage</p>
+                <p className="flex items-center gap-2">
+                  <Image src="/kaay-stage-logo.png" alt="Kaay Stage" width={48} height={48} className="h-12 w-12 rounded" />
+                  © {new Date().getFullYear()} Kaay Stage
+                </p>
                 <div className="flex gap-4">
                   <Link href="/privacy" className="hover:text-slate-800">
                     {t("privacy")}
