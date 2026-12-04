@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -21,6 +22,10 @@ export const metadata: Metadata = {
   description:
     "Kaay Stage — Trouve ton stage. Construis ton avenir. Plateforme internationale de stages.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  icons: {
+    icon: "/kaay-stage-logo.png",
+    apple: "/kaay-stage-logo.png",
+  },
 };
 
 const rtlLocales = new Set<string>();
@@ -62,11 +67,11 @@ export default async function LocaleLayout({
           <div className="flex min-h-screen flex-col">
             <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
               <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
-                <Link
-                  href="/"
-                  className="text-lg font-bold tracking-tight text-emerald-800"
-                >
-                  Kaay <span className="text-amber-500">Stage</span>
+                <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-emerald-800">
+                  <Image src="/kaay-stage-logo.png" alt="Kaay Stage" width={36} height={36} className="h-9 w-9 rounded" priority />
+                  <span>
+                    Kaay <span className="text-amber-500">Stage</span>
+                  </span>
                 </Link>
 
                 <nav className="order-3 flex w-full flex-wrap items-center gap-1 text-sm md:order-2 md:w-auto">

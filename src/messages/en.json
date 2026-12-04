@@ -356,6 +356,9 @@
     "stopRecording": "Stop",
     "voiceNote": "🎤 Voice note",
     "voiceFrEn": "Voice note in FR or EN",
+    "speak": "Listen",
+    "autoSpeakOn": "Voice reply on",
+    "autoSpeakOff": "Voice reply off",
     "voiceUnavailable": "Microphone unavailable or voice AI not configured (GEMINI_API_KEY).",
     "error": "An error occurred.",
     "disclaimer": "ABDALLAH (search + orientation). Not an external AI; always verify the source listing."

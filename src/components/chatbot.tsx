@@ -30,6 +30,31 @@ export function Chatbot() {
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
+  const [autoSpeak, setAutoSpeak] = useState(true);
+
+  function stripMarkdown(text: string): string {
+    return text
+      .replace(/\*\*|__|`|#|\[|\]/g, "")
+      .replace(/\((https?:\/\/[^)]+)\)/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function speak(text: string) {
+    if (typeof window === "undefined" || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(stripMarkdown(text));
+    utterance.lang = locale === "en" ? "en-US" : "fr-FR";
+    const voices = window.speechSynthesis.getVoices();
+    const match = voices.find((v) => v.lang.toLowerCase().startsWith(locale === "en" ? "en" : "fr"));
+    if (match) utterance.voice = match;
+    utterance.rate = 1;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function stopSpeaking() {
+    if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
+  }
 
   async function send() {
     const text = input.trim();
@@ -53,6 +78,7 @@ export function Chatbot() {
         ...prev,
         { role: "assistant", content: data.reply ?? "", offers: data.offers ?? [] },
       ]);
+      if (autoSpeak && data.reply) speak(data.reply);
     } catch {
       setMessages((prev) => [...prev, { role: "assistant", content: t("error") }]);
     } finally {
@@ -84,6 +110,7 @@ export function Chatbot() {
         ...prev,
         { role: "assistant", content: data.reply ?? "", offers: data.offers ?? [] },
       ]);
+      if (autoSpeak && data.reply) speak(data.reply);
     } catch {
       setMessages((prev) => [...prev, { role: "assistant", content: t("error") }]);
     } finally {
@@ -141,9 +168,24 @@ export function Chatbot() {
         <div className="flex h-[28rem] w-[min(92vw,22rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
           <div className="flex items-center justify-between bg-emerald-800 px-4 py-3 text-white">
             <span className="font-semibold">{t("title")}</span>
-            <button type="button" onClick={() => setOpen(false)} aria-label={t("close")} className="text-white/80 hover:text-white">
-              ✕
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setAutoSpeak((v) => !v);
+                  if (autoSpeak) stopSpeaking();
+                }}
+                aria-pressed={autoSpeak}
+                aria-label={autoSpeak ? t("autoSpeakOn") : t("autoSpeakOff")}
+                title={autoSpeak ? t("autoSpeakOn") : t("autoSpeakOff")}
+                className={`rounded px-2 py-0.5 text-xs ${autoSpeak ? "bg-white/20" : "text-white/60"}`}
+              >
+                {autoSpeak ? "🔊" : "🔇"}
+              </button>
+              <button type="button" onClick={() => setOpen(false)} aria-label={t("close")} className="text-white/80 hover:text-white">
+                ✕
+              </button>
+            </div>
           </div>
 
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
@@ -157,9 +199,22 @@ export function Chatbot() {
                     "inline-block max-w-[90%] rounded-2xl px-3 py-2",
                     m.role === "user" ? "bg-emerald-700 text-white" : "bg-slate-100 text-slate-800",
                   )}
-                >
-                  {m.content}
-                </div>
+                  >
+                    {m.content}
+                  </div>
+                {m.role === "assistant" ? (
+                  <div className="mt-1">
+                    <button
+                      type="button"
+                      onClick={() => speak(m.content)}
+                      aria-label={t("speak")}
+                      title={t("speak")}
+                      className="text-xs text-slate-500 hover:text-emerald-800"
+                    >
+                      🔊 {t("speak")}
+                    </button>
+                  </div>
+                ) : null}
                 {m.offers && m.offers.length > 0 ? (
                   <div className="space-y-2 text-start">
                     {m.offers.map((offer) => (
