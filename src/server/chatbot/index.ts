@@ -105,8 +105,8 @@ export async function chatbotReply(opts: {
   if (has(norm, "bonjour", "salut", "hello", "hi", "hey", "bonsoir")) {
     return {
       reply: fr
-        ? "Bonjour ! Je suis ton assistant. Je peux trouver des stages/emplois, expliquer comment postuler, ou t'orienter. Que cherches-tu ?"
-        : "Hi! I'm your assistant. I can find internships/jobs, explain how to apply, or guide you. What are you looking for?",
+        ? "Bonjour ! Je suis ABDALLAH. Je peux trouver des stages/emplois, expliquer comment postuler, ou t'orienter. Que cherches-tu ?"
+        : "Hi! I'm ABDALLAH. I can find internships/jobs, explain how to apply, or guide you. What are you looking for?",
       offers: [],
     };
   }
@@ -197,7 +197,7 @@ async function answerWithGemini(
       : "No matching listing in the database.";
 
   const systemInstruction = [
-    `Tu es ABDALLAH, assistant IA d'orientation et de recherche de stages/emplois de Kaay Stage.`,
+    `Tu es ABDALLAH, IA d'orientation et de recherche de stages/emplois de Kaay Stage.`,
     `Réponds ${fr ? "en français" : "in English"}, concis, utile, honnête.`,
     `Tu peux transcrire une NOTE VOCALE (audio) si fournie et y répondre.`,
     `La note vocale peut être en FRANÇAIS ou en ANGLAIS : transcris-la dans sa langue puis réponds en ${fr ? "français" : "English"}.`,

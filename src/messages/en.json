@@ -343,7 +343,7 @@
     "empty": "No listings yet."
   },
   "chatbot": {
-    "open": "Assistant",
+    "open": "ABDALLAH",
     "title": "ABDALLAH",
     "close": "Close",
     "intro": "Ask anything: find an internship/job, how to apply, orientation, contact…",
@@ -357,7 +357,7 @@
     "voiceFrEn": "Voice note in FR or EN",
     "voiceUnavailable": "Microphone unavailable or voice AI not configured (GEMINI_API_KEY).",
     "error": "An error occurred.",
-    "disclaimer": "Smart assistant (search + orientation). Not an external AI; always verify the source listing."
+    "disclaimer": "ABDALLAH (search + orientation). Not an external AI; always verify the source listing."
   },
   "companies": {
     "title": "Companies",
@@ -371,8 +371,8 @@
     "offersCount": "listing(s)"
   },
   "ai": {
-    "title": "ABDALLAH — AI Assistant (Gemini)",
-    "intro": "CV analysis, internship matching, cover letters, virtual assistant. Requires GEMINI_API_KEY.",
+    "title": "ABDALLAH",
+    "intro": "CV analysis, internship matching, cover letters, CV creation, ABDALLAH. Requires GEMINI_API_KEY.",
     "error": "Something went wrong.",
     "notConfigured": "AI not configured (GEMINI_API_KEY).",
     "cvTitle": "1. Smart CV analysis",
@@ -386,8 +386,12 @@
     "letterInternship": "Desired internship / role",
     "letterDetails": "Details (optional)",
     "letterCta": "Generate letter",
-    "assistantTitle": "4. Virtual assistant",
-    "assistantHint": "The chatbot answers questions about internships, applications, CVs and interviews (text + voice note)."
+    "cvGenTitle": "Create my CV with AI",
+    "cvGenHint": "Gemini generates a complete editable CV from your profile and details.",
+    "cvGenDetails": "Details (experience, projects, skills, languages…)",
+    "cvGenCta": "Create my CV",
+    "assistantTitle": "ABDALLAH",
+    "assistantHint": "ABDALLAH answers questions about internships, applications, CVs and interviews (text + voice note)."
   },
   "theme": {
     "button": "Colors",

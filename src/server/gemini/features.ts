@@ -49,6 +49,24 @@ export async function recommendInternships(opts: {
   return geminiGenerate({ contents: [{ role: "user", parts: [{ text }] }], temperature: 0.3 });
 }
 
+export async function generateCv(opts: {
+  profile: string;
+  details?: string;
+  locale?: string;
+}): Promise<string | null> {
+  if (!geminiConfigured()) return null;
+  const fr = opts.locale !== "en";
+  const text = [
+    `Rédige un CV complet, professionnel et ATS-friendly ${fr ? "en français" : "in English"} pour cet étudiant.`,
+    `Informations fournies :\n${opts.profile}`,
+    opts.details ? `Précisions supplémentaires :\n${opts.details}` : "",
+    `\nStructure : En-tête (nom, contact, titre), Profil/Résumé, Compétences, Expérience, Formation, Projets, Langues, Centres d'intérêt.`,
+    `Sections manquantes à compléter marquées [À compléter]. N'invente PAS de fausses expériences, diplômes, ni coordonnées.`,
+    `Format markdown éditable.`,
+  ].join("\n");
+  return geminiGenerate({ contents: [{ role: "user", parts: [{ text }] }], temperature: 0.4 });
+}
+
 export async function generateCoverLetter(opts: {
   company: string;
   internship: string;

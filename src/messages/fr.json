@@ -343,7 +343,7 @@
     "empty": "Aucune annonce pour le moment."
   },
   "chatbot": {
-    "open": "Assistant",
+    "open": "ABDALLAH",
     "title": "ABDALLAH",
     "close": "Fermer",
     "intro": "Pose ta question : trouver un stage/emploi, comment postuler, orientation, contact…",
@@ -357,7 +357,7 @@
     "voiceFrEn": "Note vocale FR ou EN",
     "voiceUnavailable": "Micro indisponible ou IA vocale non configurée (GEMINI_API_KEY).",
     "error": "Une erreur est survenue.",
-    "disclaimer": "Assistant intelligent (recherche + orientation). Pas une IA externe ; vérifie toujours l'annonce source."
+    "disclaimer": "ABDALLAH (recherche + orientation). Pas une IA externe ; vérifie toujours l'annonce source."
   },
   "companies": {
     "title": "Entreprises",
@@ -371,8 +371,8 @@
     "offersCount": "annonce(s)"
   },
   "ai": {
-    "title": "ABDALLAH — Assistant IA (Gemini)",
-    "intro": "Analyse de CV, recommandation de stages, lettres de motivation, assistant virtuel. Nécessite GEMINI_API_KEY.",
+    "title": "ABDALLAH",
+    "intro": "Analyse de CV, recommandation de stages, lettres de motivation, création de CV, ABDALLAH. Nécessite GEMINI_API_KEY.",
     "error": "Une erreur est survenue.",
     "notConfigured": "IA non configurée (GEMINI_API_KEY).",
     "cvTitle": "1. Analyse intelligente du CV",
@@ -386,8 +386,12 @@
     "letterInternship": "Stage / poste souhaité",
     "letterDetails": "Précisions (optionnel)",
     "letterCta": "Générer la lettre",
-    "assistantTitle": "4. Assistant virtuel",
-    "assistantHint": "Le chatbot répond à vos questions sur les stages, candidatures, CV et entretiens (texte + note vocale)."
+    "cvGenTitle": "Créer mon CV avec l'IA",
+    "cvGenHint": "Gemini génère un CV complet éditable à partir de ton profil et de tes précisions.",
+    "cvGenDetails": "Précisions (expériences, projets, compétences, langues…)",
+    "cvGenCta": "Créer mon CV",
+    "assistantTitle": "ABDALLAH",
+    "assistantHint": "ABDALLAH répond à vos questions sur les stages, candidatures, CV et entretiens (texte + note vocale)."
   },
   "theme": {
     "button": "Couleurs",

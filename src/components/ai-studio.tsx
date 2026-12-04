@@ -13,6 +13,7 @@ export function AiStudio({ locale }: { locale: string }) {
   const [analysis, setAnalysis] = useState("");
   const [recommendation, setRecommendation] = useState("");
   const [letter, setLetter] = useState("");
+  const [cv, setCv] = useState("");
   const [loading, setLoading] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -68,6 +69,25 @@ export function AiStudio({ locale }: { locale: string }) {
       });
       const data = (await response.json()) as { letter?: string; error?: string };
       if (data.letter) setLetter(data.letter);
+      else setError(data.error ?? t("error"));
+    } catch {
+      setError(t("error"));
+    } finally {
+      setLoading(null);
+    }
+  }
+
+  async function generateCv(formData: FormData) {
+    setLoading("cvgen");
+    setError("");
+    try {
+      const response = await fetch("/api/cv/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ details: String(formData.get("details") ?? ""), locale }),
+      });
+      const data = (await response.json()) as { cv?: string; error?: string };
+      if (data.cv) setCv(data.cv);
       else setError(data.error ?? t("error"));
     } catch {
       setError(t("error"));
@@ -143,6 +163,35 @@ export function AiStudio({ locale }: { locale: string }) {
             onChange={(e) => setLetter(e.target.value)}
             rows={14}
             aria-label={t("letterTitle")}
+          />
+        ) : null}
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="text-lg font-semibold text-slate-900">{t("cvGenTitle")}</h2>
+        <p className="text-sm text-slate-600">{t("cvGenHint")}</p>
+        <form
+          className="space-y-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void generateCv(new FormData(e.currentTarget));
+          }}
+        >
+          <Field label={t("cvGenDetails")} htmlFor="cvgen-details">
+            <Textarea id="cvgen-details" name="details" rows={4} />
+          </Field>
+          <Button type="submit" disabled={loading === "cvgen"}>
+            {t("cvGenCta")}
+          </Button>
+        </form>
+        {loading === "cvgen" ? <p className="text-sm text-slate-500">…</p> : null}
+        {cv ? (
+          <Textarea
+            className="font-mono"
+            value={cv}
+            onChange={(e) => setCv(e.target.value)}
+            rows={18}
+            aria-label={t("cvGenTitle")}
           />
         ) : null}
       </Card>
