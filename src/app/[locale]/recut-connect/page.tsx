@@ -6,6 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { db } from "@/lib/db";
+import { getCurrentUser } from "@/server/auth/session";
+import { PhotoUpload } from "@/components/student/photo-upload";
+import { RecutConnectForm } from "@/components/recut-connect-form";
 
 export const dynamic = "force-dynamic";
 
@@ -24,11 +27,17 @@ export default async function RecutConnectPage({ params }: { params: Promise<{ l
   setRequestLocale(locale);
   const t = await getTranslations("recutConnect");
 
-  const students = await db.student.findMany({
-    where: { user: { status: "ACTIVE" } },
-    orderBy: { createdAt: "desc" },
-    include: { user: true, country: true, city: true },
-  });
+  const [user, students] = await Promise.all([
+    getCurrentUser(),
+    db.student.findMany({
+      where: { user: { status: "ACTIVE" } },
+      orderBy: { createdAt: "desc" },
+      include: { user: true, country: true, city: true },
+    }),
+  ]);
+
+  const myStudent =
+    user?.role === "STUDENT" ? await db.student.findUnique({ where: { userId: user.id } }) : null;
 
   return (
     <div className="space-y-8">
@@ -36,6 +45,21 @@ export default async function RecutConnectPage({ params }: { params: Promise<{ l
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">RECUT CONNECT</h1>
         <p className="mt-2 text-slate-600">{t("intro")}</p>
       </div>
+
+      {user?.role === "STUDENT" && myStudent ? (
+        <Card className="space-y-4">
+          <h2 className="text-lg font-semibold text-slate-900">{t("myProfile")}</h2>
+          <PhotoUpload currentUrl={myStudent.photoUrl} />
+          <RecutConnectForm student={myStudent} locale={locale} />
+        </Card>
+      ) : (
+        <Card className="space-y-2">
+          <p className="text-sm text-slate-600">{t("loginToJoin")}</p>
+          <Link href={`/${locale}/register?role=student`} className={buttonVariants({ size: "sm" })}>
+            {t("join")}
+          </Link>
+        </Card>
+      )}
 
       {students.length === 0 ? (
         <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
