@@ -31,6 +31,7 @@
     "offers": "Stages",
     "sunuLiguey": "Sunu Liguey",
     "companies": "Entreprises",
+    "ai": "Assistant IA",
     "forStudents": "Étudiants",
     "forCompanies": "Entreprises",
     "notifications": "Notifications",
@@ -367,6 +368,25 @@
     "verified": "Vérifiée",
     "pending": "En attente de vérification",
     "offersCount": "annonce(s)"
+  },
+  "ai": {
+    "title": "Assistant IA (Gemini)",
+    "intro": "Analyse de CV, recommandation de stages, lettres de motivation, assistant virtuel. Nécessite GEMINI_API_KEY.",
+    "error": "Une erreur est survenue.",
+    "notConfigured": "IA non configurée (GEMINI_API_KEY).",
+    "cvTitle": "1. Analyse intelligente du CV",
+    "cvHint": "Téléverse un CV PDF (ou utilise ton CV enregistré). Gemini analyse compétences, expériences, formation et propose des améliorations.",
+    "cvUseMine": "Utiliser mon CV",
+    "recoTitle": "2. Recommandation de stages",
+    "recoHint": "Gemini compare ton profil aux offres disponibles et suggère les mieux adaptées.",
+    "recoCta": "Me recommander des stages",
+    "letterTitle": "3. Génération de lettre de motivation",
+    "letterCompany": "Entreprise",
+    "letterInternship": "Stage / poste souhaité",
+    "letterDetails": "Précisions (optionnel)",
+    "letterCta": "Générer la lettre",
+    "assistantTitle": "4. Assistant virtuel",
+    "assistantHint": "Le chatbot répond à vos questions sur les stages, candidatures, CV et entretiens (texte + note vocale)."
   },
   "theme": {
     "button": "Couleurs",

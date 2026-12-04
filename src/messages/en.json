@@ -31,6 +31,7 @@
     "offers": "Internships",
     "sunuLiguey": "Sunu Liguey",
     "companies": "Companies",
+    "ai": "AI Assistant",
     "forStudents": "For students",
     "forCompanies": "For companies",
     "notifications": "Notifications",
@@ -367,6 +368,25 @@
     "verified": "Verified",
     "pending": "Pending verification",
     "offersCount": "listing(s)"
+  },
+  "ai": {
+    "title": "AI Assistant (Gemini)",
+    "intro": "CV analysis, internship matching, cover letters, virtual assistant. Requires GEMINI_API_KEY.",
+    "error": "Something went wrong.",
+    "notConfigured": "AI not configured (GEMINI_API_KEY).",
+    "cvTitle": "1. Smart CV analysis",
+    "cvHint": "Upload a PDF CV (or use your saved CV). Gemini analyzes skills, experience, education and suggests improvements.",
+    "cvUseMine": "Use my CV",
+    "recoTitle": "2. Internship recommendations",
+    "recoHint": "Gemini compares your profile to available listings and suggests the best matches.",
+    "recoCta": "Recommend internships",
+    "letterTitle": "3. Cover letter generation",
+    "letterCompany": "Company",
+    "letterInternship": "Desired internship / role",
+    "letterDetails": "Details (optional)",
+    "letterCta": "Generate letter",
+    "assistantTitle": "4. Virtual assistant",
+    "assistantHint": "The chatbot answers questions about internships, applications, CVs and interviews (text + voice note)."
   },
   "theme": {
     "button": "Colors",
