@@ -21,7 +21,7 @@ export function PhotoUpload({ currentUrl }: { currentUrl?: string | null }) {
       const response = await fetch("/api/photo", { method: "POST", body: form });
       const data = (await response.json()) as { photoUrl?: string; error?: string };
       if (data.photoUrl) {
-        setUrl(`${data.photoUrl}?t=${Date.now()}`);
+        setUrl(data.photoUrl);
       } else setError(data.error ?? t("photoError"));
     } catch {
       setError(t("photoError"));
