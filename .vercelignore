@@ -1,0 +1,4 @@
+# don't upload local env files to Vercel
+.env
+.env.*
+!.env.example
