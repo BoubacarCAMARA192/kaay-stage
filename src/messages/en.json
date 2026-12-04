@@ -351,9 +351,10 @@
     "send": "Send",
     "details": "Details",
     "applyDirect": "Apply directly",
-    "recordVoice": "Voice note",
+    "recordVoice": "Voice note (FR / EN)",
     "stopRecording": "Stop",
     "voiceNote": "🎤 Voice note",
+    "voiceFrEn": "Voice note in FR or EN",
     "voiceUnavailable": "Microphone unavailable or voice AI not configured (GEMINI_API_KEY).",
     "error": "An error occurred.",
     "disclaimer": "Smart assistant (search + orientation). Not an external AI; always verify the source listing."

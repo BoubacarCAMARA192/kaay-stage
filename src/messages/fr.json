@@ -351,9 +351,10 @@
     "send": "Envoyer",
     "details": "Détails",
     "applyDirect": "Postuler directement",
-    "recordVoice": "Note vocale",
+    "recordVoice": "Note vocale (FR / EN)",
     "stopRecording": "Arrêter",
     "voiceNote": "🎤 Note vocale",
+    "voiceFrEn": "Note vocale FR ou EN",
     "voiceUnavailable": "Micro indisponible ou IA vocale non configurée (GEMINI_API_KEY).",
     "error": "Une erreur est survenue.",
     "disclaimer": "Assistant intelligent (recherche + orientation). Pas une IA externe ; vérifie toujours l'annonce source."

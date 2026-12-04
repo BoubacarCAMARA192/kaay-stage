@@ -120,7 +120,7 @@ export function Chatbot() {
         if (event.data.size > 0) chunksRef.current.push(event.data);
       };
       recorder.onstop = async () => {
-        const mimeType = recorder.mimeType || "audio/webm";
+        const mimeType = (recorder.mimeType || "audio/webm").split(";")[0];
         const blob = new Blob(chunksRef.current, { type: mimeType });
         stream.getTracks().forEach((track) => track.stop());
         streamRef.current = null;
