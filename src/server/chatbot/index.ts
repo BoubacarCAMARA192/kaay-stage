@@ -27,11 +27,12 @@ function has(haystack: string, ...needles: string[]): boolean {
   return needles.some((n) => h.includes(normalize(n)));
 }
 
-async function searchOffers(query: string, take = 3): Promise<ChatbotOffer[]> {
+async function searchOffers(query: string, take = 3, kind?: "INTERNSHIP" | "JOB"): Promise<ChatbotOffer[]> {
   const q = query.trim();
   const where = {
     status: "PUBLISHED" as const,
     deadline: { gte: new Date() },
+    ...(kind ? { kind } : {}),
     ...(q
       ? {
           OR: [
@@ -117,12 +118,14 @@ export async function chatbotReply(opts: {
   }
 
   const orientation = has(norm, "orientation", "quel metier", "quel stage", "je suis etudiant", "i am a student", "conseil");
+  const wantsJobs = has(norm, "emploi", "job", "employ", "cdi", "cdd", "salari");
+  const kind = wantsJobs ? undefined : ("INTERNSHIP" as const);
   const keyword = msg
     .replace(/\b(je|cherche|un|une|des|le|la|les|de|du|en|sur|stage|stages|emploi|emplois|poste|pour|etudiant|étudiant|student|i|am|a|an|the|looking|for|in|at|and)\b/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
 
-  const offers = await searchOffers(keyword || msg, 3);
+  const offers = await searchOffers(keyword || msg, 3, kind);
 
   if (offers.length > 0) {
     const intro = orientation
