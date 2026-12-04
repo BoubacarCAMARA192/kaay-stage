@@ -71,12 +71,24 @@ export async function OfferCard({
               ? t("remote")
               : t("hybrid")}
         </Badge>
-        <Link
-          href={`/offers/${offer.slug}`}
-          className="text-sm font-semibold text-emerald-700 hover:text-emerald-900"
-        >
-          {t("viewDetails")} →
-        </Link>
+        <div className="flex flex-col items-end gap-1">
+          <Link
+            href={`/offers/${offer.slug}`}
+            className="text-sm font-semibold text-emerald-700 hover:text-emerald-900"
+          >
+            {t("viewDetails")} →
+          </Link>
+          {offer.sourcePlatform !== "kaay" && offer.sourceUrl ? (
+            <a
+              href={offer.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-slate-500 hover:text-emerald-800"
+            >
+              {td("externalApply")} ↗
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   );

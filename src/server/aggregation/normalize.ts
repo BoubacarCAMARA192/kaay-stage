@@ -24,7 +24,7 @@ const INTERNSHIP_PATTERNS: RegExp[] = [
 ];
 
 export function onlyInternships(): boolean {
-  return process.env.AGGREGATION_INTERNSHIPS_ONLY !== "false";
+  return process.env.AGGREGATION_INTERNSHIPS_ONLY === "true";
 }
 
 export function isInternshipOffer(offer: ExternalOffer): boolean {

@@ -9,6 +9,7 @@ import { getUnreadNotificationCount } from "@/server/offers/queries";
 import { logoutAction } from "@/server/auth/actions";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeSwitcher } from "@/components/theme-switcher";
+import { Chatbot } from "@/components/chatbot";
 import { buttonVariants } from "@/components/ui/button";
 import "../globals.css";
 
@@ -74,6 +75,12 @@ export default async function LocaleLayout({
                     className="rounded px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
                   >
                     {t("offers")}
+                  </Link>
+                  <Link
+                    href="/sunu-liguey"
+                    className="rounded px-2.5 py-1.5 font-semibold text-emerald-800 hover:bg-slate-100"
+                  >
+                    {t("sunuLiguey")}
                   </Link>
                   {user?.role === "STUDENT" ? (
                     <>
@@ -172,6 +179,8 @@ export default async function LocaleLayout({
             <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
               {children}
             </main>
+
+            <Chatbot />
 
             <footer className="border-t border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">
               <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">

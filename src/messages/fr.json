@@ -29,6 +29,7 @@
   "nav": {
     "home": "Accueil",
     "offers": "Stages",
+    "sunuLiguey": "Sunu Liguey",
     "forStudents": "Étudiants",
     "forCompanies": "Entreprises",
     "notifications": "Notifications",
@@ -107,6 +108,7 @@
     "location": "Localisation",
     "aboutCompany": "À propos de l'entreprise",
     "similar": "Stages similaires",
+    "jobInfo": "Emploi",
     "externalApply": "Postuler sur la plateforme source",
     "externalSource": "Annonce agrégée depuis",
     "alreadyApplied": "Vous avez déjà postulé.",
@@ -328,6 +330,27 @@
     "call": "Appeler",
     "whatsapp": "WhatsApp",
     "whatsappCta": "Écrire sur WhatsApp"
+  },
+  "sunuLiguey": {
+    "title": "Sunu Liguey",
+    "kicker": "Section détachée · Toutes les annonces",
+    "subtitle": "Toutes les offres et stages agrégés en temps réel, dans tous les domaines. Lien d'application direct. Notifications à chaque nouvelle annonce.",
+    "total": "annonces actives",
+    "last24h": "nouvelles (24 h)",
+    "realtimeNote": "Actualisation automatique ; synchronisation quotidienne + à la demande. Les notifications sont envoyées aux membres à chaque nouvelle annonce agrégée.",
+    "empty": "Aucune annonce pour le moment."
+  },
+  "chatbot": {
+    "open": "Assistant",
+    "title": "Assistant Kaay",
+    "close": "Fermer",
+    "intro": "Pose ta question : trouver un stage/emploi, comment postuler, orientation, contact…",
+    "placeholder": "Ex. stage marketing à Paris",
+    "send": "Envoyer",
+    "details": "Détails",
+    "applyDirect": "Postuler directement",
+    "error": "Une erreur est survenue.",
+    "disclaimer": "Assistant intelligent (recherche + orientation). Pas une IA externe ; vérifie toujours l'annonce source."
   },
   "theme": {
     "button": "Couleurs",

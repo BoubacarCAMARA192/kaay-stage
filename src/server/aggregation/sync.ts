@@ -32,14 +32,6 @@ async function ensureFallbackCountry() {
   });
 }
 
-async function ensureCountry(code: string | undefined, fallbackId: string): Promise<string> {
-  if (!code) return fallbackId;
-  const iso2 = code.trim().toUpperCase().slice(0, 2);
-  if (iso2.length !== 2) return fallbackId;
-  const existing = await db.country.findUnique({ where: { iso2 } });
-  return existing?.id ?? fallbackId;
-}
-
 async function ensureCompany(name: string, website?: string, sourcePlatform = "aggregated"): Promise<string> {
   const trimmed = name.trim() || "Entreprise inconnue";
   const existing = await db.company.findFirst({
@@ -83,37 +75,83 @@ function externalSlug(source: JobSource, offer: ExternalOffer): string {
   return `${source.key}-${suffix}`.slice(0, 120);
 }
 
-async function uniqueSlug(base: string): Promise<string> {
-  let slug = base;
-  let counter = 1;
-  while (await db.offer.findUnique({ where: { slug } })) {
-    slug = `${base}-${counter}`.slice(0, 120);
-    counter += 1;
-  }
-  return slug;
-}
-
 function deadlineFor(offer: ExternalOffer): Date {
   if (offer.deadline && !Number.isNaN(offer.deadline.getTime())) return offer.deadline;
   const base = offer.publishedAt ?? new Date();
   return new Date(base.getTime() + DEFAULT_DEADLINE_DAYS * 24 * 60 * 60 * 1000);
 }
 
+const SYNC_CONCURRENCY = 16;
+
+function companyKey(name: string): string {
+  return (name.trim() || "Entreprise inconnue").toLowerCase();
+}
+
 export async function syncSource(source: JobSource) {
   const fetched = await source.fetchOffers();
-  const offers = onlyInternships() ? fetched.filter(isInternshipOffer) : fetched;
+  const offers = (onlyInternships() ? fetched.filter(isInternshipOffer) : fetched).filter((o) => o.externalId);
 
   const fallbackCountry = await ensureFallbackCountry();
-  const seenExternalIds: string[] = [];
 
-  for (const offer of offers) {
+  const existingRows = await db.offer.findMany({
+    where: { sourcePlatform: source.key },
+    select: { sourceExternalId: true },
+  });
+  const existingIds = new Set(
+    existingRows.map((r) => r.sourceExternalId).filter((v): v is string => Boolean(v)),
+  );
+
+  const usedSlugs = new Set((await db.offer.findMany({ select: { slug: true } })).map((r) => r.slug));
+  const companyCache = new Map<string, string>();
+  const countryCache = new Map<string, string>();
+
+  async function companyIdFor(offer: ExternalOffer): Promise<string> {
+    const key = companyKey(offer.companyName);
+    const cached = companyCache.get(key);
+    if (cached) return cached;
+    const id = await ensureCompany(offer.companyName, offer.companyWebsite, source.key);
+    companyCache.set(key, id);
+    return id;
+  }
+
+  async function countryIdFor(offer: ExternalOffer): Promise<string> {
+    const raw = offer.countryCode?.trim().toUpperCase().slice(0, 2) ?? "";
+    if (raw.length !== 2) return fallbackCountry.id;
+    const cached = countryCache.get(raw);
+    if (cached) return cached;
+    const existing = await db.country.findUnique({ where: { iso2: raw } });
+    const id = existing?.id ?? fallbackCountry.id;
+    countryCache.set(raw, id);
+    return id;
+  }
+
+  const uniqueCompanyNames = new Set(offers.map((o) => companyKey(o.companyName)));
+  for (const key of uniqueCompanyNames) {
+    const sample = offers.find((o) => companyKey(o.companyName) === key)!;
+    await companyIdFor(sample);
+  }
+
+  function uniqueSlugSync(base: string): string {
+    let slug = base;
+    let counter = 1;
+    while (usedSlugs.has(slug)) {
+      slug = `${base}-${counter}`.slice(0, 120);
+      counter += 1;
+    }
+    usedSlugs.add(slug);
+    return slug;
+  }
+
+  const seenExternalIds: string[] = [];
+  const createdTitles: string[] = [];
+
+  async function processOffer(offer: ExternalOffer) {
     const externalId = offer.externalId;
-    if (!externalId) continue;
     seenExternalIds.push(externalId);
 
-    const companyId = await ensureCompany(offer.companyName, offer.companyWebsite, source.key);
-    const countryId = await ensureCountry(offer.countryCode, fallbackCountry.id);
+    const [companyId, countryId] = await Promise.all([companyIdFor(offer), countryIdFor(offer)]);
     const now = new Date();
+    const isNew = !existingIds.has(externalId);
 
     const data = {
       title: offer.title,
@@ -123,6 +161,7 @@ export async function syncSource(source: JobSource) {
       countryId,
       cityId: null,
       type: offer.workType,
+      kind: isInternshipOffer(offer) ? ("INTERNSHIP" as const) : ("JOB" as const),
       paid: offer.paid ?? false,
       salaryAmount: offer.salaryAmount ?? null,
       salaryCurrency: offer.salaryCurrency ?? null,
@@ -140,17 +179,21 @@ export async function syncSource(source: JobSource) {
 
     await db.offer.upsert({
       where: {
-        sourcePlatform_sourceExternalId: {
-          sourcePlatform: source.key,
-          sourceExternalId: externalId,
-        },
+        sourcePlatform_sourceExternalId: { sourcePlatform: source.key, sourceExternalId: externalId },
       },
-      create: {
-        ...data,
-        slug: await uniqueSlug(externalSlug(source, offer)),
-      },
+      create: { ...data, slug: uniqueSlugSync(externalSlug(source, offer)) },
       update: data,
     });
+
+    if (isNew) createdTitles.push(offer.title);
+  }
+
+  for (let i = 0; i < offers.length; i += SYNC_CONCURRENCY) {
+    await Promise.all(offers.slice(i, i + SYNC_CONCURRENCY).map(processOffer));
+  }
+
+  if (createdTitles.length > 0) {
+    await notifyNewOffers(source, createdTitles);
   }
 
   await db.offer.updateMany({
@@ -162,22 +205,51 @@ export async function syncSource(source: JobSource) {
     data: { status: "CLOSED", closedAt: new Date() },
   });
 
-  return { source: source.key, name: source.name, fetched: fetched.length, synced: offers.length };
+  return {
+    source: source.key,
+    name: source.name,
+    fetched: fetched.length,
+    synced: offers.length,
+    created: createdTitles.length,
+  };
+}
+
+async function notifyNewOffers(source: JobSource, titles: string[]) {
+  const recipients = await db.user.findMany({
+    where: { status: "ACTIVE", role: { in: ["STUDENT", "ADMIN"] } },
+    select: { id: true },
+  });
+  if (recipients.length === 0) return;
+
+  const count = titles.length;
+  const title =
+    count === 1 ? `Nouvelle offre : ${titles[0].slice(0, 120)}` : `${count} nouvelles offres`;
+  const body =
+    count === 1
+      ? `Une nouvelle annonce agrégée depuis ${source.name}.`
+      : `${count} nouvelles annonces agrégées depuis ${source.name}.`;
+
+  await db.notification.createMany({
+    data: recipients.map((recipient) => ({
+      userId: recipient.id,
+      type: "NEW_OFFER" as const,
+      title,
+      body,
+      data: JSON.stringify({ section: "sunu-liguey", source: source.key }),
+    })),
+  });
 }
 
 export async function syncAllSources() {
   const sources = listSources();
-  const results: Array<Record<string, unknown>> = [];
-  for (const source of sources) {
-    try {
-      results.push(await syncSource(source));
-    } catch (error) {
-      results.push({
-        source: source.key,
-        name: source.name,
-        error: error instanceof Error ? error.message : String(error),
-      });
-    }
-  }
-  return results;
+  const settled = await Promise.allSettled(sources.map((source) => syncSource(source)));
+  return settled.map((result, index) => {
+    const source = sources[index];
+    if (result.status === "fulfilled") return result.value;
+    return {
+      source: source.key,
+      name: source.name,
+      error: result.reason instanceof Error ? result.reason.message : String(result.reason),
+    };
+  });
 }

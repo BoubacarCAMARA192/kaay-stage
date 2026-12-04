@@ -29,6 +29,7 @@
   "nav": {
     "home": "Home",
     "offers": "Internships",
+    "sunuLiguey": "Sunu Liguey",
     "forStudents": "For students",
     "forCompanies": "For companies",
     "notifications": "Notifications",
@@ -107,6 +108,7 @@
     "location": "Location",
     "aboutCompany": "About the company",
     "similar": "Similar internships",
+    "jobInfo": "Job",
     "externalApply": "Apply on the source platform",
     "externalSource": "Listing aggregated from",
     "alreadyApplied": "You have already applied.",
@@ -328,6 +330,27 @@
     "call": "Call",
     "whatsapp": "WhatsApp",
     "whatsappCta": "Message on WhatsApp"
+  },
+  "sunuLiguey": {
+    "title": "Sunu Liguey",
+    "kicker": "Detached section · All listings",
+    "subtitle": "Every aggregated job and internship in real time, across all domains. Direct application link. Notifications for each new listing.",
+    "total": "active listings",
+    "last24h": "new (24 h)",
+    "realtimeNote": "Auto-refresh; daily + on-demand sync. Members get a notification for each newly aggregated listing.",
+    "empty": "No listings yet."
+  },
+  "chatbot": {
+    "open": "Assistant",
+    "title": "Kaay Assistant",
+    "close": "Close",
+    "intro": "Ask anything: find an internship/job, how to apply, orientation, contact…",
+    "placeholder": "e.g. marketing internship in Paris",
+    "send": "Send",
+    "details": "Details",
+    "applyDirect": "Apply directly",
+    "error": "An error occurred.",
+    "disclaimer": "Smart assistant (search + orientation). Not an external AI; always verify the source listing."
   },
   "theme": {
     "button": "Colors",

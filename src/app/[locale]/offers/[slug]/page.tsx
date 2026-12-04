@@ -165,6 +165,7 @@ export default async function OfferDetailPage({ params, searchParams }: Props) {
                   <Badge tone={offer.paid ? "green" : "neutral"}>
                     {offer.paid ? t("paid") : t("notPaid")}
                   </Badge>
+                  {offer.kind === "JOB" ? <Badge tone="neutral">{t("jobInfo")}</Badge> : null}
                   {isExternal ? <Badge tone="blue">{offer.sourcePlatform}</Badge> : null}
                 </div>
               </div>

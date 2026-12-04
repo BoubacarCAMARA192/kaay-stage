@@ -41,6 +41,11 @@ enum WorkType {
   HYBRID
 }
 
+enum OfferKind {
+  INTERNSHIP
+  JOB
+}
+
 enum OfferStatus {
   DRAFT
   PENDING_REVIEW
@@ -258,6 +263,7 @@ model Offer {
   type             WorkType    @default(ONSITE)
   level            StudyLevel  @default(OTHER)
   status           OfferStatus @default(DRAFT)
+  kind             OfferKind   @default(INTERNSHIP)
   publishedAt      DateTime?
   closedAt         DateTime?
   sourcePlatform   String      @default("kaay")

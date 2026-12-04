@@ -45,6 +45,7 @@ function parsePage(page: string | undefined): number {
 export function buildOfferWhere(filters: OfferFilters): Prisma.OfferWhereInput {
   const where: Prisma.OfferWhereInput = {
     status: "PUBLISHED",
+    kind: "INTERNSHIP",
     deadline: { gte: new Date() },
   };
 
