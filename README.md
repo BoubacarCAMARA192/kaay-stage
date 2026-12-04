@@ -31,7 +31,7 @@ Plateforme de stages qui connecte les étudiants et les entreprises au Sénégal
 
 - Node.js 20.9 ou plus récent (testé avec Node 24)
 - npm 10 ou plus récent
-- Docker (recommandé) ou une instance PostgreSQL accessible
+- Une instance PostgreSQL 17 accessible (locale ou managée)
 
 ### 1. Installer les dépendances
 
@@ -39,15 +39,9 @@ Plateforme de stages qui connecte les étudiants et les entreprises au Sénégal
 npm install
 ```
 
-### 2. Démarrer PostgreSQL
+### 2. Base de données PostgreSQL
 
-```bash
-docker compose up -d
-```
-
-Le `docker-compose.yml` expose PostgreSQL sur `localhost:5433` pour éviter le conflit avec une instance locale sur `5432`.
-
-Sans Docker, créez une base PostgreSQL et adaptez `DATABASE_URL` dans `.env`.
+Créez une base PostgreSQL et adaptez `DATABASE_URL` dans `.env` (voir `.env.example`).
 
 ### 3. Configurer l'environnement
 
