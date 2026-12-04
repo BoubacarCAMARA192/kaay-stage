@@ -31,7 +31,7 @@
     "offers": "Stages",
     "sunuLiguey": "Sunu Liguey",
     "companies": "Entreprises",
-    "ai": "Assistant IA",
+    "ai": "ABDALLAH",
     "forStudents": "Étudiants",
     "forCompanies": "Entreprises",
     "notifications": "Notifications",
@@ -344,7 +344,7 @@
   },
   "chatbot": {
     "open": "Assistant",
-    "title": "Assistant Kaay",
+    "title": "ABDALLAH",
     "close": "Fermer",
     "intro": "Pose ta question : trouver un stage/emploi, comment postuler, orientation, contact…",
     "placeholder": "Ex. stage marketing à Paris",
@@ -370,7 +370,7 @@
     "offersCount": "annonce(s)"
   },
   "ai": {
-    "title": "Assistant IA (Gemini)",
+    "title": "ABDALLAH — Assistant IA (Gemini)",
     "intro": "Analyse de CV, recommandation de stages, lettres de motivation, assistant virtuel. Nécessite GEMINI_API_KEY.",
     "error": "Une erreur est survenue.",
     "notConfigured": "IA non configurée (GEMINI_API_KEY).",

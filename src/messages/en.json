@@ -31,7 +31,7 @@
     "offers": "Internships",
     "sunuLiguey": "Sunu Liguey",
     "companies": "Companies",
-    "ai": "AI Assistant",
+    "ai": "ABDALLAH",
     "forStudents": "For students",
     "forCompanies": "For companies",
     "notifications": "Notifications",
@@ -344,7 +344,7 @@
   },
   "chatbot": {
     "open": "Assistant",
-    "title": "Kaay Assistant",
+    "title": "ABDALLAH",
     "close": "Close",
     "intro": "Ask anything: find an internship/job, how to apply, orientation, contact…",
     "placeholder": "e.g. marketing internship in Paris",
@@ -370,7 +370,7 @@
     "offersCount": "listing(s)"
   },
   "ai": {
-    "title": "AI Assistant (Gemini)",
+    "title": "ABDALLAH — AI Assistant (Gemini)",
     "intro": "CV analysis, internship matching, cover letters, virtual assistant. Requires GEMINI_API_KEY.",
     "error": "Something went wrong.",
     "notConfigured": "AI not configured (GEMINI_API_KEY).",
