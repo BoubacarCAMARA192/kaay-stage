@@ -106,6 +106,8 @@
     "location": "Localisation",
     "aboutCompany": "À propos de l'entreprise",
     "similar": "Stages similaires",
+    "externalApply": "Postuler sur la plateforme source",
+    "externalSource": "Annonce agrégée depuis",
     "alreadyApplied": "Vous avez déjà postulé.",
     "closed": "Ce stage est clôturé.",
     "notPublished": "Ce stage n'est pas publié.",
@@ -314,5 +316,20 @@
     "notFound": "Page introuvable.",
     "validation": "Veuillez vérifier vos informations.",
     "internal": "Une erreur est survenue."
+  },
+  "theme": {
+    "button": "Couleurs",
+    "mode": "Mode",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "accent": "Couleur d'accent",
+    "accents": {
+      "emerald": "Vert",
+      "blue": "Bleu",
+      "violet": "Violet",
+      "rose": "Rose",
+      "amber": "Ambre"
+    }
   }
 }

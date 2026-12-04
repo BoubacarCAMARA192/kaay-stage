@@ -61,6 +61,8 @@ export default async function OfferDetailPage({ params, searchParams }: Props) {
     }),
   ]);
 
+  const isExternal = offer.sourcePlatform !== "kaay" && Boolean(offer.sourceUrl);
+
   const student =
     user?.role === "STUDENT"
       ? await db.student.findUnique({ where: { userId: user.id } })
@@ -163,6 +165,7 @@ export default async function OfferDetailPage({ params, searchParams }: Props) {
                   <Badge tone={offer.paid ? "green" : "neutral"}>
                     {offer.paid ? t("paid") : t("notPaid")}
                   </Badge>
+                  {isExternal ? <Badge tone="blue">{offer.sourcePlatform}</Badge> : null}
                 </div>
               </div>
               <div className="text-end text-sm text-slate-600">
@@ -246,7 +249,21 @@ export default async function OfferDetailPage({ params, searchParams }: Props) {
 
         <aside className="space-y-4">
           <Card className="sticky top-24">
-            {application ? (
+            {isExternal ? (
+              <div className="space-y-2">
+                <a
+                  href={offer.sourceUrl ?? undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({ size: "lg", className: "w-full" })}
+                >
+                  {t("externalApply")}
+                </a>
+                <p className="text-xs text-slate-500">
+                  {t("externalSource")} {offer.sourcePlatform}
+                </p>
+              </div>
+            ) : application ? (
               <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
                 {t("alreadyApplied")}
               </p>

@@ -235,30 +235,34 @@ model Company {
 }
 
 model Offer {
-  id              String      @id @default(cuid())
-  companyId       String
-  title           String
-  slug            String      @unique
-  domain          String
-  description     String
-  requiredProfile String?
-  countryId       String
-  cityId          String?
-  locationText    String?
-  duration        String
-  durationWeeks   Int?
-  startDate       DateTime?
-  deadline        DateTime
-  paid            Boolean     @default(false)
-  salaryAmount    Float?
-  salaryCurrency  String?
-  type            WorkType    @default(ONSITE)
-  level           StudyLevel  @default(OTHER)
-  status          OfferStatus @default(DRAFT)
-  publishedAt     DateTime?
-  closedAt        DateTime?
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
+  id               String      @id @default(cuid())
+  companyId        String
+  title            String
+  slug             String      @unique
+  domain           String
+  description      String
+  requiredProfile  String?
+  countryId        String
+  cityId           String?
+  locationText     String?
+  duration         String
+  durationWeeks    Int?
+  startDate        DateTime?
+  deadline         DateTime
+  paid             Boolean     @default(false)
+  salaryAmount     Float?
+  salaryCurrency   String?
+  type             WorkType    @default(ONSITE)
+  level            StudyLevel  @default(OTHER)
+  status           OfferStatus @default(DRAFT)
+  publishedAt      DateTime?
+  closedAt         DateTime?
+  sourcePlatform   String      @default("kaay")
+  sourceUrl        String?
+  sourceExternalId String?
+  syncedAt         DateTime?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
 
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
   country Country @relation(fields: [countryId], references: [id], onDelete: Restrict)
@@ -267,6 +271,7 @@ model Offer {
   applications Application[]
   favorites    Favorite[]
 
+  @@unique([sourcePlatform, sourceExternalId])
   @@index([companyId])
   @@index([countryId])
   @@index([cityId])
@@ -278,6 +283,7 @@ model Offer {
   @@index([publishedAt])
   @@index([title])
   @@index([createdAt])
+  @@index([sourcePlatform])
 }
 
 model Application {

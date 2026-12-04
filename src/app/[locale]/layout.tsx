@@ -8,6 +8,7 @@ import { getCurrentUser } from "@/server/auth/session";
 import { getUnreadNotificationCount } from "@/server/offers/queries";
 import { logoutAction } from "@/server/auth/actions";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { buttonVariants } from "@/components/ui/button";
 import "../globals.css";
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
 };
 
-const rtlLocales = new Set(["ar"]);
+const rtlLocales = new Set<string>();
 
 export default async function LocaleLayout({
   children,
@@ -43,7 +44,15 @@ export default async function LocaleLayout({
   const unread = user ? await getUnreadNotificationCount(user.id) : 0;
 
   return (
-    <html lang={locale} dir={rtlLocales.has(locale) ? "rtl" : "ltr"}>
+    <html lang={locale} dir={rtlLocales.has(locale) ? "rtl" : "ltr"} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var s=JSON.parse(localStorage.getItem('kaay-theme')||'{}');var m=s.mode||'system';var a=s.accent||'emerald';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.setAttribute('data-accent',a);r.style.colorScheme=d?'dark':'light';}catch(e){}})();",
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <NextIntlClientProvider messages={messages}>
           <a href="#main" className="sr-only focus:not-sr-only">
@@ -109,6 +118,7 @@ export default async function LocaleLayout({
                 </nav>
 
                 <div className="ms-auto flex items-center gap-2">
+                  <ThemeSwitcher />
                   <LanguageSwitcher />
                   {user ? (
                     <>

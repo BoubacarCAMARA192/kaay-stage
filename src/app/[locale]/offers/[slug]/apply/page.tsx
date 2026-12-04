@@ -23,6 +23,7 @@ export default async function ApplyPage({
 
   const offer = await getPublishedOfferBySlug(slug);
   if (!offer) notFound();
+  if (offer.sourcePlatform !== "kaay") redirect(`/${locale}/offers/${offer.slug}`);
 
   const student = await db.student.findUnique({ where: { userId: user.id } });
   if (!student) redirect(`/${locale}/profile`);

@@ -106,6 +106,8 @@
     "location": "Location",
     "aboutCompany": "About the company",
     "similar": "Similar internships",
+    "externalApply": "Apply on the source platform",
+    "externalSource": "Listing aggregated from",
     "alreadyApplied": "You have already applied.",
     "closed": "This internship is closed.",
     "notPublished": "This internship is not published.",
@@ -314,5 +316,20 @@
     "notFound": "Page not found.",
     "validation": "Please check your input.",
     "internal": "An error occurred."
+  },
+  "theme": {
+    "button": "Colors",
+    "mode": "Mode",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "accent": "Accent color",
+    "accents": {
+      "emerald": "Green",
+      "blue": "Blue",
+      "violet": "Violet",
+      "rose": "Rose",
+      "amber": "Amber"
+    }
   }
 }

@@ -45,7 +45,7 @@ export async function applyToOfferAction(
   }
 
   const offer = await db.offer.findFirst({
-    where: { id: offerId, status: "PUBLISHED", deadline: { gte: new Date() } },
+    where: { id: offerId, status: "PUBLISHED", deadline: { gte: new Date() }, sourcePlatform: "kaay" },
     include: {
       company: { include: { user: true } },
       country: true,

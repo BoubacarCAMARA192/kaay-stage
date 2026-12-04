@@ -7,7 +7,7 @@ Plateforme de stages qui connecte les étudiants et les entreprises au Sénégal
 - **Étudiants** : inscription, profil, CV et lettre de motivation PDF, recherche filtrée, favoris, candidatures, suivi des statuts, notifications, signalement d'offres, export et suppression des données.
 - **Entreprises** : inscription, profil entreprise, vérification par l'administration, création et gestion d'offres, consultation des candidats, changement de statut, contact par e-mail.
 - **Administrateurs** : validation des entreprises, modération des offres, gestion des signalements, suspension/réactivation des comptes, statistiques.
-- **International** : pays, villes, devises, fuseaux horaires et offres localisées. Interface FR/EN, support RTL pour l'arabe, locales `fr`, `en`, `ar`, `pt`, `wo`.
+- **International** : pays, villes, devises, fuseaux horaires et offres localisées. Interface **FR/EN** uniquement (locales `fr`, `en`).
 - **SEO** : metadata localisées, alternates `hreflang`, JSON-LD `JobPosting` sur les offres.
 - **Sécurité** : mots de passe bcrypt, session JWT HTTP-only, RBAC serveur, vérification e-mail, reset de mot de passe, limitation de tentatives, validation PDF, téléchargement protégé.
 - **Stockage** : fichiers locaux en développement, stockage S3-compatible en production. Les PDF ne sont jamais servis publiquement.
@@ -217,9 +217,38 @@ puis remplacez `channel: "chrome"` par `channel: undefined` dans `playwright.con
 
 Recommandations avant production : CSP stricte, rotation des secrets, sauvegardes PostgreSQL, alerting, limite de taille des uploads au niveau du proxy, et tests de charge sur la recherche d'offres.
 
+## Agrégation des annonces externes
+
+Kaay Stage peut agréger des annonces à jour depuis des plateformes externes, en plus des offres publiées par les entreprises. Architecture extensible :
+
+- `src/server/aggregation/` : type `JobSource`, connecteurs, normalisation, `syncAllSources()`.
+- Connecteurs inclus (APIs publiques sans clé) : **Remotive**, **Arbeitnow**. Ajouter un connecteur = implémenter `JobSource` et l'enregistrer dans `src/server/aggregation/sources/index.ts`.
+- Synchronisation : `npm run sync:offers`, ou route `GET /api/cron/sync-offers` protégée par `Authorization: Bearer $CRON_SECRET`. Un cron Vercel horaire est configuré dans `vercel.json`. Renseigner `CRON_SECRET` côté Vercel.
+- Les annonces externes sont marquées (`sourcePlatform`, `sourceUrl`, `sourceExternalId`, `syncedAt`), liées à une entreprise agrégée, **rendent vers la plateforme source** (pas de candidature interne), et sont clôturées quand elles disparaissent de la source.
+- `AGGREGATION_INTERNSHIPS_ONLY=true` (défaut) ne retient que les annonces qui ressemblent à des stages ; `=false` ingère tout. `AGGREGATION_REMOTIVE_ENABLED` / `AGGREGATION_ARBEITNOW_ENABLED=false` pour désactiver un connecteur.
+
+**Réalité des sources** : aucune API publique sans clé ne garantit *toutes* les annonces de stages *de toutes* les plateformes *dans tous les domaines*. Les connecteurs intégrés couvrent les sources sans clé disponibles ; les autres plateformes (Adzuna, JSearch/RapidAPI, France Travail, LinkedIn, Indeed, Internshala…) nécessitent des clés API/partenariats et peuvent être ajoutées comme connecteurs.
+
+## Thème et langues
+
+- Bouton **Couleurs** : mode **clair / sombre / système** + **couleur d'accent** (vert, bleu, violet, rose, ambre), persisté localement (`localStorage`).
+- Langues : **français + anglais** uniquement.
+
+## Comptes de démarrage
+
+`npm run seed:accounts` (idempotent, sans effacement) crée :
+
+| Rôle | E-mail | Mot de passe |
+| --- | --- | --- |
+| Admin | `admin@kaaystage.test` | `Admin123!` |
+| Étudiante | `fatou@example.com` | `Student123!` |
+| Entreprise vérifiée | `contact@dakartech.example` | `Company123!` |
+
+Le seed complet `npm run db:seed` réinitialise la base ; ne pas l'exécuter en production.
+
 ## Limites du MVP
 
-- Les locales `ar`, `pt` et `wo` utilisent actuellement les textes anglais comme fallback ; seule l'interface FR/EN est finalisée.
+- Seule l'interface FR/EN est disponible (locales `fr`, `en`).
 - Le rate limiting est en mémoire.
 - Les notifications ne sont pas temps réel.
 - Le contact entreprise/candidat se fait par `mailto`.
