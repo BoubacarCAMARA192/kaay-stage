@@ -390,6 +390,9 @@
     "cvGenHint": "Gemini generates a complete editable CV from your profile and details.",
     "cvGenDetails": "Details (experience, projects, skills, languages…)",
     "cvGenCta": "Create my CV",
+    "prepTitle": "Interview preparation",
+    "prepHint": "Gemini generates likely questions, sample answers (STAR), questions to ask and tips.",
+    "prepCta": "Prepare interview",
     "assistantTitle": "ABDALLAH",
     "assistantHint": "ABDALLAH answers questions about internships, applications, CVs and interviews (text + voice note)."
   },

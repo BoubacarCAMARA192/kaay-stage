@@ -14,6 +14,7 @@ export function AiStudio({ locale }: { locale: string }) {
   const [recommendation, setRecommendation] = useState("");
   const [letter, setLetter] = useState("");
   const [cv, setCv] = useState("");
+  const [prep, setPrep] = useState("");
   const [loading, setLoading] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -69,6 +70,29 @@ export function AiStudio({ locale }: { locale: string }) {
       });
       const data = (await response.json()) as { letter?: string; error?: string };
       if (data.letter) setLetter(data.letter);
+      else setError(data.error ?? t("error"));
+    } catch {
+      setError(t("error"));
+    } finally {
+      setLoading(null);
+    }
+  }
+
+  async function generatePrep(formData: FormData) {
+    setLoading("prep");
+    setError("");
+    try {
+      const response = await fetch("/api/interview/prep", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          company: String(formData.get("company") ?? ""),
+          internship: String(formData.get("internship") ?? ""),
+          locale,
+        }),
+      });
+      const data = (await response.json()) as { prep?: string; error?: string };
+      if (data.prep) setPrep(data.prep);
       else setError(data.error ?? t("error"));
     } catch {
       setError(t("error"));
@@ -194,6 +218,30 @@ export function AiStudio({ locale }: { locale: string }) {
             aria-label={t("cvGenTitle")}
           />
         ) : null}
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="text-lg font-semibold text-slate-900">{t("prepTitle")}</h2>
+        <p className="text-sm text-slate-600">{t("prepHint")}</p>
+        <form
+          className="space-y-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void generatePrep(new FormData(e.currentTarget));
+          }}
+        >
+          <Field label={t("letterCompany")} htmlFor="prep-company">
+            <Input id="prep-company" name="company" required />
+          </Field>
+          <Field label={t("letterInternship")} htmlFor="prep-internship">
+            <Input id="prep-internship" name="internship" required />
+          </Field>
+          <Button type="submit" disabled={loading === "prep"}>
+            {t("prepCta")}
+          </Button>
+        </form>
+        {loading === "prep" ? <p className="text-sm text-slate-500">…</p> : null}
+        {prep ? <pre className="whitespace-pre-line rounded-lg bg-slate-50 p-4 text-sm text-slate-800">{prep}</pre> : null}
       </Card>
 
       <Card className="space-y-2">

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { chatbotReply, type ChatbotMessage } from "@/server/chatbot";
+import { getCurrentUser } from "@/server/auth/session";
+import { checkAndConsumeAiQuota, recordAiMessage } from "@/server/ai/quota";
 
 export const dynamic = "force-dynamic";
 
@@ -31,9 +33,29 @@ export async function POST(request: Request) {
         .slice(-10)
     : [];
 
+  const user = await getCurrentUser();
+
+  let quotaInfo: unknown = null;
+  if (user) {
+    const quota = await checkAndConsumeAiQuota(user.id);
+    if (!quota.allowed) {
+      return NextResponse.json(
+        { reply: locale === "en" ? "Daily AI quota exceeded." : "Quota IA quotidien dépassé.", offers: [], quota },
+        { status: 429 },
+      );
+    }
+    quotaInfo = quota;
+  }
+
   try {
     const result = await chatbotReply({ message, history, locale, audio });
-    return NextResponse.json(result);
+
+    if (user) {
+      if (message) await recordAiMessage(user.id, "user", message);
+      if (result.reply) await recordAiMessage(user.id, "assistant", result.reply);
+    }
+
+    return NextResponse.json({ ...result, quota: quotaInfo });
   } catch {
     return NextResponse.json(
       { reply: locale === "en" ? "An error occurred." : "Une erreur est survenue.", offers: [] },

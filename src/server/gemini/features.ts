@@ -49,6 +49,25 @@ export async function recommendInternships(opts: {
   return geminiGenerate({ contents: [{ role: "user", parts: [{ text }] }], temperature: 0.3 });
 }
 
+export async function generateInterviewPrep(opts: {
+  company: string;
+  internship: string;
+  profile: string;
+  locale?: string;
+}): Promise<string | null> {
+  if (!geminiConfigured()) return null;
+  const fr = opts.locale !== "en";
+  const text = [
+    `Prépare cet étudiant à un entretien de stage. Réponds ${fr ? "en français" : "in English"}.`,
+    `Entreprise : ${opts.company}`,
+    `Stage / poste : ${opts.internship}`,
+    `Profil étudiant : ${opts.profile}`,
+    `\nGénère : 1) questions probables (compétences, motivation, situation, entreprise) 2) exemples de réponses (méthode STAR) basés UNIQUEMENT sur le profil 3) questions à poser à l'entreprise 4) conseils.`,
+    `N'invente pas de fausses expériences.`,
+  ].join("\n");
+  return geminiGenerate({ contents: [{ role: "user", parts: [{ text }] }], temperature: 0.4 });
+}
+
 export async function generateCv(opts: {
   profile: string;
   details?: string;

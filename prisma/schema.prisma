@@ -385,6 +385,26 @@ model Report {
   @@index([status])
 }
 
+model AiMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model AiUsage {
+  id           String   @id @default(cuid())
+  userId       String
+  usageDate    DateTime @db.Date
+  requestCount Int      @default(0)
+
+  @@unique([userId, usageDate])
+  @@index([userId])
+}
+
 model EmailVerificationToken {
   id        String   @id @default(cuid())
   userId    String
