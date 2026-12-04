@@ -123,11 +123,11 @@ export function AiStudio({ locale }: { locale: string }) {
           locale,
         }),
       });
-      const data = (await response.json()) as { cv?: string; id?: string; error?: string };
+      const data = (await response.json()) as { cv?: string; id?: string; error?: string; detail?: string };
       if (data.cv) {
         setCv(data.cv);
         setSavedCvId(data.id ?? null);
-      } else setError(data.error ?? t("error"));
+      } else setError([data.error ?? t("error"), data.detail].filter(Boolean).join(" — "));
     } catch {
       setError(t("error"));
     } finally {
