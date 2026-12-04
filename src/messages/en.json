@@ -208,6 +208,7 @@
     "cv": "CV",
     "coverLetter": "Cover letter",
     "photo": "Photo (URL)",
+    "photoError": "Photo upload failed.",
     "uploadPdf": "Upload a PDF (max 5 MB)",
     "saveProfile": "Save profile",
     "saved": "Profile saved.",

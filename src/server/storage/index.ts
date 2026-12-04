@@ -110,6 +110,48 @@ async function persistS3(storageKey: string, bytes: Uint8Array): Promise<void> {
   );
 }
 
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+
+export function assertImage(bytes: Uint8Array, mimeType: string): void {
+  if (bytes.byteLength === 0) throw new FileValidationError("Empty file.");
+  if (bytes.byteLength > MAX_IMAGE_BYTES) throw new FileValidationError("Image exceeds 5 MB.");
+  if (!IMAGE_TYPES.includes(mimeType)) throw new FileValidationError("Unsupported image type.");
+  const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
+  const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
+  const isWebp = bytes.length > 11 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
+  const isGif = bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46;
+  if (!isPng && !isJpeg && !isWebp && !isGif) throw new FileValidationError("Invalid image file.");
+}
+
+export async function saveImageDocument(opts: {
+  user: User;
+  kind?: DocumentKind;
+  file: File;
+}): Promise<{ id: string; storageKey: string; mimeType: string }> {
+  const mimeType = opts.file.type || "image/png";
+  const originalName = sanitizeFilename(opts.file.name || "photo.png");
+  const bytes = await readFileBytes(opts.file);
+  assertImage(bytes, mimeType);
+
+  const ext = mimeType === "image/jpeg" ? "jpg" : mimeType.split("/")[1] || "png";
+  const storageKey = `${opts.user.id}/${randomUUID()}.${ext}`;
+  await persistBytes(storageKey, bytes);
+
+  const doc = await db.document.create({
+    data: {
+      userId: opts.user.id,
+      kind: opts.kind ?? "LOGO",
+      storageKey,
+      originalName,
+      mimeType,
+      sizeBytes: bytes.byteLength,
+    },
+  });
+
+  return { id: doc.id, storageKey: doc.storageKey, mimeType: doc.mimeType };
+}
+
 export async function readDocumentBytes(storageKey: string): Promise<Buffer> {
   if (env.storageProvider === "s3") {
     if (!env.s3.bucket) throw new FileValidationError("S3 bucket is not configured.");

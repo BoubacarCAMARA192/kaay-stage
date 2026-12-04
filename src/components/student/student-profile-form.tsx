@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { updateStudentProfileAction } from "@/server/student/actions";
+import { PhotoUpload } from "@/components/student/photo-upload";
 import { initialProfileState } from "@/server/student/state";
 import type { Country, Student } from "@/generated/prisma/client";
 
@@ -117,6 +118,8 @@ export function StudentProfileForm({
       <Field label={t("city")} htmlFor="cityName">
         <Input id="cityName" name="cityName" defaultValue={cityName} />
       </Field>
+
+      <PhotoUpload currentUrl={student.photoUrl} />
 
       <Field label={t("photo")} htmlFor="photoUrl">
         <Input id="photoUrl" name="photoUrl" type="url" defaultValue={student.photoUrl ?? ""} />
