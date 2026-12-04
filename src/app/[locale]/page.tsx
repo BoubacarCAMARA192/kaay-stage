@@ -104,6 +104,47 @@ export default async function HomePage({
         ))}
       </section>
 
+      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900">{t("aboutTitle")}</h2>
+        <p className="mt-3 max-w-3xl text-slate-700">{t("aboutBody")}</p>
+      </section>
+
+      <section>
+        <h2 className="mb-5 text-2xl font-bold tracking-tight text-slate-900">{t("howTitle")}</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [t("how1Title"), t("how1Body")],
+            [t("how2Title"), t("how2Body")],
+            [t("how3Title"), t("how3Body")],
+            [t("how4Title"), t("how4Body")],
+          ].map(([title, body]) => (
+            <div key={title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 className="font-semibold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm text-slate-600">{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-5 text-2xl font-bold tracking-tight text-slate-900">{t("featuresTitle")}</h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            t("featAggregation"),
+            t("featSunuLiguey"),
+            t("featAi"),
+            t("featCompanies"),
+            t("featSecurity"),
+            t("featLang"),
+          ].map((feature) => (
+            <li key={feature} className="flex items-start gap-2 rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-sm text-emerald-900">
+              <span aria-hidden="true">✓</span>
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section>
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>

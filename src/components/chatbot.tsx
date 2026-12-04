@@ -32,6 +32,7 @@ export function Chatbot() {
   const streamRef = useRef<MediaStream | null>(null);
   const [autoSpeak, setAutoSpeak] = useState(true);
   const [chatLang, setChatLang] = useState<"fr" | "en">(locale === "en" ? "en" : "fr");
+  const [query, setQuery] = useState("");
 
   function stripMarkdown(text: string): string {
     return text
@@ -198,20 +199,34 @@ export function Chatbot() {
             </div>
           </div>
 
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
+          <div className="border-b border-slate-200 p-2">
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("searchMessages")}
+              aria-label={t("searchMessages")}
+              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:border-emerald-600 focus:outline-none"
+            />
+          </div>
+
+          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto overflow-x-hidden p-3 text-sm">
             {messages.length === 0 ? (
               <p className="text-slate-500">{t("intro")}</p>
             ) : null}
-            {messages.map((m, i) => (
-              <div key={i} className={cn("space-y-2", m.role === "user" ? "text-end" : "text-start")}>
+            {(query.trim()
+              ? messages.filter((m) => m.content.toLowerCase().includes(query.trim().toLowerCase()))
+              : messages
+            ).map((m, i) => (
+              <div key={i} className={cn("min-w-0 space-y-2", m.role === "user" ? "text-end" : "text-start")}>
                 <div
                   className={cn(
-                    "inline-block max-w-[90%] rounded-2xl px-3 py-2",
+                    "inline-block max-w-[90%] min-w-0 rounded-2xl px-3 py-2",
+                    "whitespace-pre-wrap break-words [overflow-wrap:anywhere]",
                     m.role === "user" ? "bg-emerald-700 text-white" : "bg-slate-100 text-slate-800",
                   )}
-                  >
-                    {m.content}
-                  </div>
+                >
+                  {m.content}
+                </div>
                 {m.role === "assistant" ? (
                   <div className="mt-1">
                     <button

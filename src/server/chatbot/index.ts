@@ -199,7 +199,7 @@ async function answerWithGemini(
   const systemInstruction = [
     `Tu es ABDALLAH, IA d'orientation et de recherche de stages/emplois de Kaay Stage.`,
     `Ton nom est ABDALLAH ; ne te présente jamais comme « assistant ».`,
-    `Réponds ${fr ? "en français" : "in English"}, concis, utile, honnête.`,
+    `Réponds ${fr ? "en FRANÇAIS" : "in ENGLISH"} : clair, précis, haut niveau, sans jargon inutile, structuré.`,
     `Tu peux transcrire une NOTE VOCALE (audio) si fournie et y répondre.`,
     `La note vocale peut être en FRANÇAIS ou en ANGLAIS : transcris-la dans sa langue puis réponds en ${fr ? "français" : "English"}.`,
     `Appuie-toi UNIQUEMENT sur le CONTEXTE d'annonces ci-dessous ; n'invente ni annonce ni lien.`,
