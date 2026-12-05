@@ -39,6 +39,10 @@ const SENEGAL_COMPANIES: Array<{ name: string; industry: string }> = [
   { name: "Senagri", industry: "Agriculture" },
   { name: "UCAD", industry: "Éducation" },
   { name: "CRC", industry: "Recherche" },
+  { name: "Campusen", industry: "Orientation / Stage" },
+  { name: "MESRI Sénégal", industry: "Orientation / Stage" },
+  { name: "Pôle Emploi Sénégal", industry: "Stage" },
+  { name: "ANPEJ", industry: "Stage" },
 ];
 
 async function main() {
