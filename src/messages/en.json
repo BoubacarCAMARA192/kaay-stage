@@ -468,6 +468,11 @@
       "OTHER": "Other"
     }
   },
+  "senegalPlatforms": {
+    "title": "Senegalese internship & job platforms",
+    "intro": "Senegalese platforms to find/publish internships and jobs. External links.",
+    "note": "No automatic connection without an official API + partnership; no scraping. No invented listings."
+  },
   "theme": {
     "button": "Colors",
     "mode": "Mode",

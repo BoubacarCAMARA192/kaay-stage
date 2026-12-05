@@ -468,6 +468,11 @@
       "OTHER": "Autre"
     }
   },
+  "senegalPlatforms": {
+    "title": "Plateformes sénégalaises de stage & d'emploi",
+    "intro": "Structures sénégalaises où trouver/publier des stages et des emplois. Liens externes.",
+    "note": "Pas de connexion automatique sans API officielle + partenariat ; pas de scraping. Pas d'annonce inventée."
+  },
   "theme": {
     "button": "Couleurs",
     "mode": "Mode",

@@ -39,10 +39,14 @@ const SENEGAL_COMPANIES: Array<{ name: string; industry: string }> = [
   { name: "Senagri", industry: "Agriculture" },
   { name: "UCAD", industry: "Éducation" },
   { name: "CRC", industry: "Recherche" },
-  { name: "Campusen", industry: "Orientation / Stage" },
-  { name: "MESRI Sénégal", industry: "Orientation / Stage" },
-  { name: "Pôle Emploi Sénégal", industry: "Stage" },
-  { name: "ANPEJ", industry: "Stage" },
+  { name: "Senjob", industry: "Stage & emploi" },
+  { name: "JobAfrique", industry: "Stage & emploi" },
+  { name: "Sénégal Recrutement", industry: "Stage & emploi" },
+  { name: "Espace Sénégal Emploi", industry: "Stage & emploi" },
+  { name: "Emploi Dakar", industry: "Emploi" },
+  { name: "Emploi Sénégal", industry: "Emploi" },
+  { name: "Expat Dakar Jobs", industry: "Emploi" },
+  { name: "Novojob Sénégal", industry: "Emploi" },
 ];
 
 async function main() {
